@@ -102,8 +102,8 @@
       "titel": "Prøv det på en rigtig sag",
       "tekst": "Tænk på en sag, du skal i gang med igen.",
       "trin": [
-        "Åbn Copilot-appen (i Teams eller på microsoft365.com).",
-        "Tjek at **Work IQ** er slået til.",
+        "Åbn Copilot-appen (i Teams eller på copilot.cloud.microsoft).",
+        "Tjek at **Work IQ** øverst til venstre er slået til.",
         "Sæt prompten ind, og skriv sagens navn i stedet for [sagen].",
         "Klik på henvisningerne for at se, hvor svaret kommer fra."
       ],

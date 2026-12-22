@@ -14,7 +14,7 @@
   "raekker": [
     {
       "titel": "Den kan bruge dit arbejde",
-      "uden": "Svarer ud fra internettet og de filer, du selv vedhæfter eller indsætter. I Outlook kan den også bruge din indbakke og kalender, dog mere begrænset.",
+      "uden": "Svarer ud fra internettet og det, du selv vedhæfter, indsætter eller har åbent i Teams og Outlook. I Outlook kan den også bruge din indbakke og kalender.",
       "udenMaerke": "Du viser den, hvad den skal bruge",
       "med": "Den kan finde og bruge oplysninger fra dine mails, møder, chats og filer, som du allerede har adgang til.",
       "eksempel": "Hvad står der i vores interne vejledning om aktindsigt?",
@@ -22,15 +22,15 @@
     },
     {
       "titel": "Mere Copilot i Word, Excel og PowerPoint",
-      "uden": "Copilot er ikke altid med i programmerne. Det afhænger bl.a. af, hvor stor virksomheden er. Du kan altid vedhæfte filen i Copilot Chat.",
+      "uden": "Det afhænger af jeres aftale. Nogle har en begrænset Copilot i programmerne, andre har ingen. Du kan altid vedhæfte filen i Copilot Chat.",
       "udenMaerke": "Du tager filen med hen til Copilot",
-      "med": "Copilot arbejder direkte i det dokument, regneark eller slideshow, du har åbent. Den kan skrive, rette, analysere og opsummere.",
+      "med": "Fuld Copilot direkte i dokumentet, regnearket og slideshowet. Du får også førsteret, når mange bruger Copilot på samme tid.",
       "eksempel": "Gør afsnit 2 kortere og venligere.",
       "forloeb": "langt-dokument"
     },
     {
       "titel": "Den hjælper med møderne",
-      "uden": "Ingen Copilot-referater af dine møder, medmindre du selv indsætter en udskrift i chatten.",
+      "uden": "Ingen Copilot i dine møder. Har I Teams Premium, kan I dog få en automatisk opsummering. Ellers kan du indsætte en udskrift i Copilot Chat.",
       "udenMaerke": "Du tager noter",
       "med": "Den kan hjælpe under og efter Teams-møder med opsummering, beslutninger og opfølgning.",
       "eksempel": "Hvad blev besluttet, og hvad skal jeg gøre?",
@@ -51,8 +51,28 @@
     "punkter": [
       "Skrive, forklare og få idéer i **Copilot Chat**.",
       "Vedhæfte en fil og stille spørgsmål til den.",
-      "Få hjælp i **Outlook** til udkast og opsummeringer."
+      "Få hjælp i **Outlook** til mails og kalender.",
+      "Spørge om den chat, du har åben i **Teams**."
     ]
   },
-  "tjekket": "Tjekket i december 2026. Microsoft ændrer ofte på det, så spørg IT om, hvad der gælder hos jer."
+  "tjekket": "Tjekket mod Microsofts supportsider i december 2026. Microsoft ændrer ofte på det, så spørg IT om, hvad der gælder hos jer.",
+  "tjek": {
+    "titel": "Hvad har du?",
+    "tekst": "Åbn **copilot.cloud.microsoft**, og log ind med din arbejdskonto. Nederst på siden står dit navn, og under det står der én af disse:",
+    "maerker": [
+      {
+        "navn": "Copilot Chat (Basic)",
+        "betyder": "Uden licens. Ingen Copilot i Word, Excel og PowerPoint."
+      },
+      {
+        "navn": "M365 Copilot (Basic)",
+        "betyder": "Uden licens, men med begrænset Copilot i Word, Excel og PowerPoint."
+      },
+      {
+        "navn": "M365 Copilot (Premium)",
+        "betyder": "Med licens."
+      }
+    ],
+    "valg": "Har du en af de to første, så vælg »Copilot Chat« på forsiden."
+  }
 }

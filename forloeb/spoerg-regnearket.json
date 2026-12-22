@@ -119,14 +119,14 @@
       "titel": "Prøv det på dit eget regneark",
       "tekst": "Find et regneark, du bruger i forvejen.",
       "trin": [
-        "Sørg for, at filen er gemt i OneDrive eller SharePoint.",
+        "Gem gerne filen i OneDrive eller SharePoint.",
         "Markér dine data, og vælg **Formatér som tabel**, hvis de ikke allerede er det.",
-        "Klik på **Copilot**-knappen i hjørnet (eller **Alt + C**), og sæt prompten ind."
+        "Klik på **Copilot**-knappen nederst til højre, og sæt prompten ind."
       ],
       "prompt": "Hvad er de tre vigtigste ting, jeg skal vide om tallene i denne tabel?",
       "chat": {
         "trin": [
-          "Åbn **Copilot Chat** (i Teams eller på microsoft365.com).",
+          "Åbn **Copilot Chat** (i Teams eller på copilot.cloud.microsoft).",
           "Vedhæft regnearket med klipsen eller **+**.",
           "Sæt prompten ind, og tjek tallene mod dit ark."
         ],

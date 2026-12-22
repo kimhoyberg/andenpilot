@@ -21,14 +21,14 @@ function copilotVaelger(vis) {
     id: `vaelg-${v || 'alle'}`,
   }, navn);
   const hjaelp = {
-    chat: 'Du ser de forløb, der virker med Copilot Chat.',
-    licens: 'Du ser alle forløb.',
-  }[valg] || 'Ved du det ikke, så ser du alt. Forløb, der kræver licens, er mærket.';
+    chat: ['Du ser de forløb, der virker uden licens.'],
+    licens: ['Du ser alle forløb.'],
+  }[valg] || ['Ved du det ikke? ', h('a', { href: '#premium' }, 'Sådan finder du ud af det'), '.'];
   return h('section', { class: 'vaelger' },
     h('p', { id: 'vaelger-spm', class: 'vaelger-spm' }, 'Hvilken Copilot har du?'),
     h('div', { class: 'vaelger-knapper', role: 'group', 'aria-labelledby': 'vaelger-spm' },
       knap('Copilot Chat', CHAT), knap('Med licens', 'licens'), knap('Ved ikke', null)),
-    h('p', { class: 'vaelger-hjaelp' }, hjaelp));
+    h('p', { class: 'vaelger-hjaelp' }, ...hjaelp));
 }
 
 function raekke(f, { startHer = false, maerk = false } = {}) {

@@ -109,7 +109,7 @@
       "titel": "Prøv det i dit næste møde",
       "tekst": "Find et Teams-møde i din kalender i denne uge.",
       "trin": [
-        "Når mødet starter: vælg **Mere** (…), og slå **transskription** til – eller bed mødelederen om det.",
+        "Når mødet starter: vælg **Flere handlinger** (…) og derefter **Transskriber** – eller bed mødelederen om det.",
         "Efter mødet: åbn mødets chat, vælg **Opsummering**, og klik på **Copilot**.",
         "Sæt prompten ind, og læs svaret igennem, før du sender det videre."
       ],

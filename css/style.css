@@ -1032,6 +1032,15 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 .mine > p { color: var(--daempet); font-size: 15px; }
 .mine > .knap { justify-self: start; }
 
+/* ---------- Info: hvad har du? ---------- */
+
+.info-tjek { display: grid; gap: 10px; margin-bottom: 28px; padding: 20px; border-radius: var(--r); background: var(--flade); box-shadow: var(--skygge); }
+.info-tjek h2 { font-size: 19px; }
+.info-tjek dl { margin: 0; display: grid; gap: 10px; }
+.info-tjek dt { font-weight: 700; font-size: 15px; }
+.info-tjek dd { margin: 0; color: var(--daempet); font-size: 15px; }
+.info-tjek-valg { font-size: 15px; }
+
 /* ---------- Info: uden licens ---------- */
 
 .info-gratis { display: grid; gap: 10px; padding: 28px 0 0; }

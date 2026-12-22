@@ -83,14 +83,14 @@
       "tekst": "Find et langt dokument, du skal læse – fx en rapport, et referat eller nye retningslinjer.",
       "trin": [
         "Åbn dokumentet i Word.",
-        "Klik på **Copilot**-knappen i hjørnet af dokumentet (eller tryk **Alt + C**).",
+        "Klik på **Copilot**-knappen nederst til højre.",
         "Sæt prompten ind, og læs opsummeringen.",
         "Stil gerne et spørgsmål bagefter, fx »Hvad betyder det for mig?«"
       ],
       "prompt": "Opsummer dokumentet i fem punkter. Fortæl mig derefter, hvad jeg skal gøre, og hvornår.",
       "chat": {
         "trin": [
-          "Åbn **Copilot Chat** (i Teams eller på microsoft365.com).",
+          "Åbn **Copilot Chat** (i Teams eller på copilot.cloud.microsoft).",
           "Vedhæft dokumentet med klipsen eller **+**.",
           "Sæt prompten ind, og læs svaret."
         ],

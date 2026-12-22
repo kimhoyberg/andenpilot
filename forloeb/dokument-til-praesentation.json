@@ -111,13 +111,22 @@
       "titel": "Prøv det med dit eget dokument",
       "tekst": "Find et dokument, du skal fortælle andre om.",
       "trin": [
-        "Sørg for, at dokumentet er gemt i OneDrive eller SharePoint.",
+        "Gem dokumentet i OneDrive eller SharePoint.",
         "Åbn PowerPoint, og lav en ny præsentation.",
-        "Klik på **Copilot**-knappen i hjørnet (eller **Alt + C**), og sæt prompten ind.",
-        "Skriv **/** i stedet for [dokument], og vælg din fil."
+        "Klik på **Copilot**-knappen nederst til højre.",
+        "Vedhæft eller vælg dit dokument, og sæt prompten ind."
       ],
-      "prompt": "Lav en præsentation ud fra [dokument]. Brug højst 5 slides og korte punkter.",
-      "opgave": "laver jeg et første udkast til min næste præsentation"
+      "prompt": "Lav en præsentation ud fra det valgte dokument. Brug højst 5 slides og korte punkter.",
+      "opgave": "laver jeg et første udkast til min næste præsentation",
+      "chat": {
+        "trin": [
+          "Åbn **Copilot Chat** (i Teams eller på copilot.cloud.microsoft).",
+          "Vedhæft dit dokument med klipsen eller **+**.",
+          "Sæt prompten ind.",
+          "Kopiér punkterne over i PowerPoint, og ret dem til."
+        ],
+        "prompt": "Lav et udkast til højst 5 slides ud fra det vedhæftede dokument. Giv hver slide en kort titel og tre korte punkter."
+      }
     },
     {
       "type": "tid",
@@ -149,6 +158,5 @@
       "rigtigt": 1,
       "forklaring": "Du ved bedst, hvad dit publikum skal have med."
     }
-  ],
-  "kraever": "licens"
+  ]
 }

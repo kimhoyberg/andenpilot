@@ -64,7 +64,7 @@
       "titel": "Prøv det før dit næste møde",
       "tekst": "Find dit næste møde i kalenderen.",
       "trin": [
-        "Åbn Copilot-appen (i Teams eller på microsoft365.com), og tjek at **Work IQ** er slået til.",
+        "Åbn Copilot-appen (i Teams eller på copilot.cloud.microsoft), og tjek at **Work IQ** er slået til.",
         "Sæt prompten ind, og skriv mødets navn i stedet for [mødet].",
         "Læs svaret fem minutter før mødet."
       ],

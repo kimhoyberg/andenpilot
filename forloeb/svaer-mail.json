@@ -76,7 +76,8 @@
         "Åbn mailen i Outlook, og klik på **Svar**.",
         "Klik på **Copilot**-ikonet i værktøjslinjen, og vælg at skrive et udkast.",
         "Sæt prompten ind, og ret teksten i [klammer], så den passer til din mail.",
-        "Læs udkastet igennem, og ret det til, så det lyder som dig."
+        "Læs udkastet igennem, og ret det til, så det lyder som dig.",
+        "Ser du ikke knappen? Åbn **Copilot** øverst i Outlook, mens mailen er åben, og sæt prompten ind."
       ],
       "prompt": "Skriv et svar, hvor jeg [beklager / siger nej / forklarer …]. Modtageren er [hvem, og hvordan har de det]. Brug en rolig og venlig tone. Hold svaret under seks linjer.",
       "opgave": "får jeg Copilot til at skrive et første udkast"

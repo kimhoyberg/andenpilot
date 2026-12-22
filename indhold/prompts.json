@@ -18,8 +18,7 @@
     {
       "program": "Outlook",
       "titel": "Hvad venter på mig?",
-      "tekst": "Hvilke mails fra den seneste uge venter på svar fra mig? Giv mig dem i en kort liste.",
-      "kraever": "licens"
+      "tekst": "Hvilke mails fra den seneste uge venter på svar fra mig? Giv mig dem i en kort liste."
     },
     {
       "program": "Teams",
@@ -36,8 +35,7 @@
     {
       "program": "Teams",
       "titel": "Opsummer en chat",
-      "tekst": "Opsummer chatten fra i dag. Hvad skal jeg reagere på?",
-      "kraever": "licens"
+      "tekst": "Opsummer den chat, jeg har åben. Hvad skal jeg reagere på?"
     },
     {
       "program": "Word",
@@ -72,14 +70,12 @@
     {
       "program": "PowerPoint",
       "titel": "Færre ord på slidet",
-      "tekst": "Gør teksten på dette slide kortere, så der højst er tre punkter.",
-      "kraever": "licens"
+      "tekst": "Gør teksten kortere, så der højst er tre punkter: [indsæt tekst fra slidet]"
     },
     {
       "program": "PowerPoint",
       "titel": "Stikord til talen",
-      "tekst": "Skriv korte talernoter til hvert slide i et roligt og enkelt sprog.",
-      "kraever": "licens"
+      "tekst": "Skriv korte talernoter i et roligt og enkelt sprog til dette slide: [indsæt tekst]"
     },
     {
       "program": "Copilot Chat",

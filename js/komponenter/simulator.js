@@ -261,6 +261,6 @@ export function simulator(trin, ctx) {
   const andenVej = copilotValg() === 'chat' && (ctx.forloeb.trin || []).some((t) => t.type === 'goer-det' && t.chat);
   return h('div', { class: 'sim' },
     andenVej ? h('p', { class: 'sim-note' },
-      `Øvelsen viser ${app.etiket === 'Regneark' ? 'et regneark' : 'et dokument'} med licens. Med Copilot Chat vedhæfter du filen i chatten i stedet.`) : null,
+      'Øvelsen viser Copilot inde i programmet. Det har ikke alle uden licens. Så vedhæfter du filen i Copilot Chat.') : null,
     status, vindue);
 }

@@ -69,8 +69,21 @@ forløb, der virker uden licens. Et forløb mærkes som licenskrævende med
 Har et forløb en anden fremgangsmåde uden licens, kan `goer-det` få et ekstra felt:
 `"chat": { "trin": ["…"], "prompt": "…" }`.
 
-> Hvad der kræver licens, ændrer Microsoft jævnligt. Tjek det mod jeres egen
-> opsætning, før siden deles, og ret `"kraever"` og `indhold/premium.json`.
+Microsoft skelner mellem tre niveauer, som man kan se under sit navn på
+copilot.cloud.microsoft:
+
+| Mærke | Betyder |
+|---|---|
+| Copilot Chat (Basic) | Uden licens. Ingen Copilot i Word, Excel og PowerPoint |
+| M365 Copilot (Basic) | Uden licens, men med begrænset Copilot i programmerne |
+| M365 Copilot (Premium) | Med licens. Møder, egne filer (Work IQ) og fuld adgang |
+
+Siden har kun to valg, "Copilot Chat" (de to første) og "Med licens". Derfor har
+Word-, Excel- og PowerPoint-forløbene også en vej via Copilot Chat, og kun
+forløb om møder og egne filer er mærket `"kraever": "licens"`.
+
+> Hvad der kræver licens, ændrer Microsoft jævnligt. Senest tjekket december 2026.
+> Ret `"kraever"` og `indhold/premium.json`, når det ændrer sig.
 
 ### Genopfriskning
 

@@ -120,7 +120,8 @@
       "trin": [
         "Åbn tråden i Outlook.",
         "Klik på **Opsummer** eller **Copilot** øverst i mailen.",
-        "Vil du have en huskeliste, så sæt prompten ind i Copilot."
+        "Vil du have en huskeliste, så sæt prompten ind i Copilot.",
+        "Ser du ikke knappen? Åbn **Copilot** øverst i Outlook, mens mailen er åben, og sæt prompten ind."
       ],
       "prompt": "Opsummer tråden, og fortæl mig, hvad jeg selv skal gøre og hvornår.",
       "opgave": "opsummerer jeg den længste tråd i min indbakke"

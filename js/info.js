@@ -42,6 +42,12 @@ export function infoSide(d, forloeb) {
       d.tekst ? h('p', { class: 'info-tekst' }, formateret(d.tekst)) : null),
 
     // De to versioner forklares én gang her i stedet for som kolonner
+    d.tjek ? h('section', { class: 'info-tjek' },
+      h('h2', {}, d.tjek.titel),
+      h('p', {}, formateret(d.tjek.tekst)),
+      h('dl', {}, (d.tjek.maerker || []).map((m) => h('div', {}, h('dt', {}, m.navn), h('dd', {}, m.betyder)))),
+      h('p', { class: 'info-tjek-valg' }, d.tjek.valg)) : null,
+
     h('dl', { class: 'versioner' },
       h('div', {}, h('dt', {}, udenMaerke(), uden.navn), h('dd', {}, uden.under)),
       h('div', {}, h('dt', { class: 'med' }, medMaerke(), med.navn), h('dd', {}, med.under))),
