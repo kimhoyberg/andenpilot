@@ -18,7 +18,8 @@
     {
       "program": "Outlook",
       "titel": "Hvad venter på mig?",
-      "tekst": "Hvilke mails fra den seneste uge venter på svar fra mig? Giv mig dem i en kort liste."
+      "tekst": "Hvilke mails fra den seneste uge venter på svar fra mig? Giv mig dem i en kort liste.",
+      "kraever": "licens"
     },
     {
       "program": "Teams",
@@ -35,7 +36,8 @@
     {
       "program": "Teams",
       "titel": "Opsummer en chat",
-      "tekst": "Opsummer den chat, jeg har åben. Hvad skal jeg reagere på?"
+      "tekst": "Opsummer chatten fra i dag. Hvad skal jeg reagere på?",
+      "kraever": "licens"
     },
     {
       "program": "Word",

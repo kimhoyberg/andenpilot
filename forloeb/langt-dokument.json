@@ -90,7 +90,7 @@
       "prompt": "Opsummer dokumentet i fem punkter. Fortæl mig derefter, hvad jeg skal gøre, og hvornår.",
       "chat": {
         "trin": [
-          "Åbn **Copilot Chat** (i Teams eller på copilot.cloud.microsoft).",
+          "Åbn **Copilot Chat** (på copilot.cloud.microsoft).",
           "Vedhæft dokumentet med klipsen eller **+**.",
           "Sæt prompten ind, og læs svaret."
         ],

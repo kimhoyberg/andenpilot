@@ -120,11 +120,18 @@
       "trin": [
         "Åbn tråden i Outlook.",
         "Klik på **Opsummer** eller **Copilot** øverst i mailen.",
-        "Vil du have en huskeliste, så sæt prompten ind i Copilot.",
-        "Ser du ikke knappen? Åbn **Copilot** øverst i Outlook, mens mailen er åben, og sæt prompten ind."
+        "Vil du have en huskeliste, så sæt prompten ind i Copilot."
       ],
       "prompt": "Opsummer tråden, og fortæl mig, hvad jeg selv skal gøre og hvornår.",
-      "opgave": "opsummerer jeg den længste tråd i min indbakke"
+      "opgave": "opsummerer jeg den længste tråd i min indbakke",
+      "chat": {
+        "trin": [
+          "Åbn **Copilot Chat** (på copilot.cloud.microsoft).",
+          "Kopiér mailtråden fra Outlook, og sæt den ind. Følg jeres regler for følsomme oplysninger.",
+          "Sæt prompten ind efter teksten, og send."
+        ],
+        "prompt": "Opsummer tråden, og fortæl mig, hvad jeg selv skal gøre og hvornår."
+      }
     },
     {
       "type": "tid",

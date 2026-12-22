@@ -126,7 +126,7 @@
       "prompt": "Hvad er de tre vigtigste ting, jeg skal vide om tallene i denne tabel?",
       "chat": {
         "trin": [
-          "Åbn **Copilot Chat** (i Teams eller på copilot.cloud.microsoft).",
+          "Åbn **Copilot Chat** (på copilot.cloud.microsoft).",
           "Vedhæft regnearket med klipsen eller **+**.",
           "Sæt prompten ind, og tjek tallene mod dit ark."
         ],

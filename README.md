@@ -78,9 +78,13 @@ copilot.cloud.microsoft:
 | M365 Copilot (Basic) | Uden licens, men med begrænset Copilot i programmerne |
 | M365 Copilot (Premium) | Med licens. Møder, egne filer (Work IQ) og fuld adgang |
 
-Siden har kun to valg, "Copilot Chat" (de to første) og "Med licens". Derfor har
-Word-, Excel- og PowerPoint-forløbene også en vej via Copilot Chat, og kun
-forløb om møder og egne filer er mærket `"kraever": "licens"`.
+Siden har kun to valg, "Copilot Chat" (de to første) og "Med licens". Siden lover
+derfor ikke Copilot inde i programmerne uden licens: forløb om mail, Word, Excel
+og PowerPoint har også en vej via Copilot Chat. Kun forløb om møder og egne filer
+er mærket `"kraever": "licens"`.
+
+Copilot i Teams-chats og -møder kræver licens. Outlook har ifølge Microsoft en
+begrænset Copilot uden licens, men IT kan slå den fra.
 
 > Hvad der kræver licens, ændrer Microsoft jævnligt. Senest tjekket december 2026.
 > Ret `"kraever"` og `indhold/premium.json`, når det ændrer sig.
