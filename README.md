@@ -29,36 +29,66 @@ python3 -m http.server 8000
 ## Mapperne
 
 ```
-index.html              selve siden
-css/style.css           design
-js/                     koden (skal du normalt ikke røre)
-js/komponenter/         de genbrugelige øvelser
-forloeb/oversigt.json   hvilke forløb der vises på forsiden, og i hvilken rækkefølge
-forloeb/<navn>.json     ét forløb pr. fil
-indhold/premium.json    teksten på fanen "Hvad får jeg?"
-media/                  dine skærmoptagelser
+index.html                 selve siden
+css/style.css              design
+js/                        koden (skal du normalt ikke røre)
+js/komponenter/            de genbrugelige øvelser
+forloeb/oversigt.json      hvilke forløb der vises, i hvilke grupper og rækkefølge
+forloeb/<navn>.json        ét forløb pr. fil
+indhold/premium.json       teksten på fanen "Hvad får jeg?"
+indhold/prompts.json       ekstra prompts til fanen "Prompts"
+indhold/udfordringer.json  ugens udfordringer (skifter automatisk hver uge)
+media/                     dine skærmoptagelser
+vaerktoej/tjek.py          tjekker datafilerne for fejl
 ```
 
-## De to faner
+Når du har rettet i en datafil, så kør tjekket, før du lægger det op:
 
-Øverst på siden kan man skifte mellem **Lær Copilot** (forløbene) og
-**Hvad får jeg?** (forskellen på Copilot Chat og Copilot med licens).
+```bash
+python3 vaerktoej/tjek.py
+```
+
+## Siderne
+
+| Adresse | Indhold |
+|---|---|
+| `…/` | **Lær Copilot**: valg af Copilot-version, fremskridt, forløb og ugens udfordring |
+| `…/#prompts` | **Prompts**: alle prompts fra forløbene og de ekstra, med søgning, stjerner og egne prompts |
+| `…/#premium` | **Hvad får jeg?**: Copilot Chat mod Copilot med licens |
+| `…/#genopfrisk` | Op til tre korte spørgsmål fra klarede forløb |
+| `…/#<filnavn>` | Et forløb, fx `…/#teams-referat` |
+
 Inde i et forløb er fanerne skjult, så man kan koncentrere sig om øvelsen.
-Man kan linke direkte til info-fanen med `…/#premium`.
+
+### Copilot Chat eller licens
+
+Øverst på forsiden vælger man sin version. Med **Copilot Chat** vises kun de
+forløb, der virker uden licens. Et forløb mærkes som licenskrævende med
+`"kraever": "licens"` øverst i forløbsfilen.
+
+Har et forløb en anden fremgangsmåde uden licens, kan `goer-det` få et ekstra felt:
+`"chat": { "trin": ["…"], "prompt": "…" }`.
+
+> Hvad der kræver licens, ændrer Microsoft jævnligt. Tjek det mod jeres egen
+> opsætning, før siden deles, og ret `"kraever"` og `indhold/premium.json`.
+
+### Genopfriskning
+
+Når et forløb er klaret, dukker der efter en dag (derefter 3, 7 og 21 dage) et
+spørgsmål op på forsiden. Spørgsmålene kommer fra forløbets quiz og feltet
+`genopfrisk` (liste af `{ "spoergsmaal", "svar", "rigtigt", "forklaring" }`).
+Vil du se det med det samme, så tilføj `?rediger` til adressen.
 
 ### Ret teksten på "Hvad får jeg?"
 
 Al tekst ligger i `indhold/premium.json`:
 
-- `fane` – navnet på fanen
 - `titel` og `titelFremhaevet` – overskriften (den anden del får farve)
-- `uden` og `med` – navnene på de to kolonner
-- `raekker` – én pr. punkt. `forloeb` er filnavnet på det forløb, knappen
-  "Prøv det" skal føre til (fx `"teams-referat"`). Udelad feltet, hvis der
-  ikke skal være en knap.
-- `sikkerhed` og `forbehold` – de to afsnit nederst
-
-> Et forløb må ikke hedde `premium`, da adressen er optaget af info-fanen.
+- `uden` og `med` – navnene på de to versioner
+- `raekker` – én pr. punkt. `forloeb` er filnavnet på det forløb, "Prøv det" fører til
+- `gratis` – listen "Det får du også uden licens"
+- `sikkerhed`, `forbehold` og `tjekket` – nederst på siden. Opdatér datoen i
+  `tjekket`, når du har gennemgået siden.
 
 ---
 
@@ -92,10 +122,10 @@ Den faste skabelon er:
 |---|-------------|-------------------|
 | 1 | `intro`     | Kort intro – én sætning |
 | 2 | `video`     | Se det – lydløs skærmoptagelse i loop |
-| 3 | `simulator`, `valg`, `byg`, `skyder`, `fejl` | Prøv det – en eller flere øvelser |
+| 3 | `simulator`, `valg`, `byg`, `skyder`, `fejl`, `skriv`, `sorter` | Prøv det – en eller to øvelser |
 | 4 | `quiz`      | Tjek dig selv – ét spørgsmål |
 | 5 | `goer-det`  | Gør det nu – opgave + kopiér prompten |
-| 6 | `tid`       | Tid sparet |
+| 6 | `tid` eller `slut` | Tid sparet (eller blot "klaret"). Uden et af de to bliver forløbet aldrig markeret som klaret |
 
 Alle trin kan have en `titel` og en kort `tekst` (maks. 2–3 sætninger).
 Giv trinnene konkrete titler, der siger, hvad man gør (fx "Bed Copilot om et
@@ -240,6 +270,29 @@ på dem, der er forkerte.
 }
 ```
 
+### `skriv` – skriv din egen prompt
+Brugeren skriver selv, og delene Hvad, Hvem, Format og Tone lyser op undervejs.
+Med mindst tre dele vises det gode svar, ellers det tynde. Tjekket er simple
+regler i browseren (ingen AI) og kan derfor tage fejl.
+```json
+{
+  "type": "skriv",
+  "situation": "En ny kollega starter mandag. Du vil have en **velkomstmail**.",
+  "eksempel": "En god prompt, brugeren kan få vist",
+  "svar": { "tyndt": "…", "godt": "…" }
+}
+```
+
+### `sorter` – god idé eller tænk dig om
+```json
+{
+  "type": "sorter",
+  "ja": "God idé",
+  "nej": "Tænk dig om",
+  "kort": [ { "tekst": "…", "god": true, "forklaring": "…" } ]
+}
+```
+
 ### `quiz`
 ```json
 {
@@ -254,11 +307,13 @@ på dem, der er forkerte.
 Uden `titel` bliver selve spørgsmålet overskriften (anbefalet).
 
 ### `goer-det`
+`opgave` er slutningen på brugerens plan: "Når …, så **<opgave>**".
 ```json
 {
   "type": "goer-det",
   "trin": ["Åbn …", "Klik på **Copilot**", "Sæt prompten ind"],
-  "prompt": "Den prompt, der kopieres."
+  "prompt": "Den prompt, der kopieres.",
+  "opgave": "beder jeg Copilot om et referat af mødet"
 }
 ```
 
@@ -267,6 +322,7 @@ Uden `titel` bliver selve spørgsmålet overskriften (anbefalet).
 { "type": "tid", "normalt": 20, "medCopilot": 5, "gangePrMaaned": 4 }
 ```
 Besparelsen (her (20 − 5) × 4 = 60 min) lægges til brugerens samlede tal på forsiden.
+Brugeren kan selv vælge antal gange om måneden, og så regnes der med det.
 Den vises også på forløbets startskærm ("Kan spare dig …"), og under tallene
 står, at det er et skøn. Sæt hellere tallene for lavt end for højt.
 Valgfrit: `foerTekst` (i stedet for "Det tager normalt"), `normaltEtiket` og

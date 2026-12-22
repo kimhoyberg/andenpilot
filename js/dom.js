@@ -29,6 +29,9 @@ const IKONER = {
   send: '<path d="M4 12l16-8-6 16-2.5-6.5L4 12z" fill="currentColor"/>',
   kopi: '<rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="2"/>',
   ur: '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+  klokke: '<path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 21h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+  stjerne: '<path d="M12 4l2.4 5 5.6.7-4.1 3.8 1 5.5-4.9-2.7-4.9 2.7 1-5.5L4 9.7 9.6 9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+  igen: '<path d="M20 11a8 8 0 1 0-2.3 6.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M20 5v6h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
   film: '<rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9l5 3-5 3z" fill="currentColor"/>',
 };
 
@@ -72,4 +75,54 @@ export function formaterTid(min) {
   const tal = `${hele}${halv ? '½' : ''}`;
   // På dansk: "1 time", "1½ time", "2 timer", "2½ time"
   return `ca. ${tal} ${hele === 1 || halv ? 'time' : 'timer'}`;
+}
+
+/** Kopiér tekst til udklipsholderen. Returnerer false, hvis browseren siger nej. */
+export async function kopierTekst(tekst) {
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(tekst);
+      return true;
+    }
+  } catch { /* prøv reserveløsningen */ }
+  try {
+    const ta = h('textarea', { class: 'sr', readonly: true });
+    ta.value = tekst;
+    document.body.append(ta);
+    ta.select();
+    const ok = document.execCommand('copy');
+    ta.remove();
+    return ok;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * En kopiér-knap. Lykkes det ikke, markeres teksten i `vis`, så man selv kan kopiere.
+ */
+export function kopiKnap(hentTekst, { navn = 'Kopiér', klasse = 'knap knap--primaer', vis = null } = {}) {
+  const tekst = h('span', {}, navn);
+  const knap = h('button', {
+    class: klasse, type: 'button',
+    onclick: async () => {
+      const ok = await kopierTekst(hentTekst());
+      if (ok) {
+        tekst.textContent = 'Kopieret!';
+        knap.classList.add('kopieret');
+        setTimeout(() => { tekst.textContent = navn; knap.classList.remove('kopieret'); }, 2500);
+        return;
+      }
+      if (vis) {
+        const r = document.createRange();
+        r.selectNodeContents(vis);
+        const s = window.getSelection();
+        s.removeAllRanges();
+        s.addRange(r);
+      }
+      tekst.textContent = 'Markeret – kopiér selv';
+    },
+  }, ikon('kopi'), tekst);
+  knap.setAttribute('aria-live', 'polite');
+  return knap;
 }

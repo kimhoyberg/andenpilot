@@ -12,7 +12,7 @@
       "titel": "Se det i Copilot Chat",
       "tekst": "Se, hvordan man spørger Copilot om en sag fra arbejdet.",
       "fil": "media/find-i-filer.mp4",
-      "beskrivelse": "Copilot i Teams eller på microsoft365.com: Vælg Arbejde øverst, skriv et spørgsmål om en sag, og vis svaret med henvisninger til mails og filer. Klik på en af henvisningerne. 15 sekunder, uden lyd."
+      "beskrivelse": "Copilot-appen med Work IQ slået til: Skriv et spørgsmål om en sag, og vis svaret med henvisninger til mails og filer. Klik på en af henvisningerne. 15 sekunder, uden lyd."
     },
     {
       "type": "simulator",
@@ -88,26 +88,27 @@
     },
     {
       "type": "quiz",
-      "spoergsmaal": "Hvad skal være valgt øverst i Copilot, for at den leder i dine egne mails og filer?",
+      "spoergsmaal": "Du vil have Copilot til at lede i dine egne mails og filer. Hvad skal du tjekke?",
       "svar": [
-        "Web",
-        "Arbejde",
-        "Det er ligegyldigt"
+        "At mikrofonen er slået til",
+        "At Work IQ er slået til",
+        "At computeren er genstartet"
       ],
       "rigtigt": 1,
-      "forklaring": "Med **Arbejde** valgt leder Copilot i det, du har adgang til på arbejdet. Med **Web** søger den på internettet."
+      "forklaring": "Med **Work IQ** slået til kan Copilot bruge det, du har adgang til på arbejdet. Er den slået fra, bruger den ikke dine mails og filer."
     },
     {
       "type": "goer-det",
       "titel": "Prøv det på en rigtig sag",
       "tekst": "Tænk på en sag, du skal i gang med igen.",
       "trin": [
-        "Åbn Copilot i Teams eller på microsoft365.com.",
-        "Vælg **Arbejde** øverst.",
+        "Åbn Copilot-appen (i Teams eller på microsoft365.com).",
+        "Tjek at **Work IQ** er slået til.",
         "Sæt prompten ind, og skriv sagens navn i stedet for [sagen].",
         "Klik på henvisningerne for at se, hvor svaret kommer fra."
       ],
-      "prompt": "Hvad har vi aftalt om [sagen]? Giv mig de vigtigste punkter, og vis hvor du har det fra."
+      "prompt": "Hvad har vi aftalt om [sagen]? Giv mig de vigtigste punkter, og vis hvor du har det fra.",
+      "opgave": "spørger jeg Copilot om den sag, jeg er i gang med"
     },
     {
       "type": "tid",
@@ -117,5 +118,28 @@
       "gangePrMaaned": 4,
       "hvad": "at lede efter en aftale i mails og filer"
     }
-  ]
+  ],
+  "genopfrisk": [
+    {
+      "spoergsmaal": "Hvorfor skal du kigge på kilderne under svaret?",
+      "svar": [
+        "For at se, hvor svaret kommer fra",
+        "Det er ikke vigtigt",
+        "For at gemme dem"
+      ],
+      "rigtigt": 0,
+      "forklaring": "Klik på kilden, og tjek at Copilot har forstået den rigtigt."
+    },
+    {
+      "spoergsmaal": "Hvad skal være slået til, før Copilot leder i dine egne filer?",
+      "svar": [
+        "Work IQ",
+        "Kameraet",
+        "Mørkt tema"
+      ],
+      "rigtigt": 0,
+      "forklaring": "Med Work IQ slået til kan Copilot bruge dine mails, møder og filer."
+    }
+  ],
+  "kraever": "licens"
 }

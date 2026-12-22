@@ -78,7 +78,8 @@
         "Sæt prompten ind, og ret teksten i [klammer], så den passer til din mail.",
         "Læs udkastet igennem, og ret det til, så det lyder som dig."
       ],
-      "prompt": "Skriv et svar, hvor jeg [beklager / siger nej / forklarer …]. Modtageren er [hvem, og hvordan har de det]. Brug en rolig og venlig tone. Hold svaret under seks linjer."
+      "prompt": "Skriv et svar, hvor jeg [beklager / siger nej / forklarer …]. Modtageren er [hvem, og hvordan har de det]. Brug en rolig og venlig tone. Hold svaret under seks linjer.",
+      "opgave": "får jeg Copilot til at skrive et første udkast"
     },
     {
       "type": "tid",
@@ -87,6 +88,28 @@
       "medCopilot": 8,
       "gangePrMaaned": 4,
       "hvad": "at skrive en svær mail"
+    }
+  ],
+  "genopfrisk": [
+    {
+      "spoergsmaal": "Hvilke fire dele gør en prompt stærk?",
+      "svar": [
+        "Hvad, Hvem, Format og Tone",
+        "Dato, Navn, Titel og Hilsen",
+        "Kort, Lang, Sur og Glad"
+      ],
+      "rigtigt": 0,
+      "forklaring": "Fortæl hvad du vil, hvem det er til, hvordan det skal se ud, og hvordan det skal lyde."
+    },
+    {
+      "spoergsmaal": "Copilot har skrevet en dato i mailen. Hvad gør du?",
+      "svar": [
+        "Sender den bare",
+        "Tjekker datoen, før du sender",
+        "Sletter hele mailen"
+      ],
+      "rigtigt": 1,
+      "forklaring": "Datoer og beløb skal altid tjekkes."
     }
   ]
 }

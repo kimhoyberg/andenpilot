@@ -115,14 +115,14 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
   gap: 14px 24px; padding-top: 4px;
 }
 .faner {
-  display: grid; grid-template-columns: 1fr 1fr;
+  display: grid; grid-auto-flow: column; grid-auto-columns: auto;
   padding: 4px; border-radius: 99px; background: var(--flade-2);
   flex: 1 1 100%; max-width: 100%;
 }
 @media (min-width: 560px) { .faner { flex: 0 1 auto; } }
 .fane {
   display: grid; place-items: center;
-  min-height: 42px; padding: 0 18px; border-radius: 99px;
+  min-height: 42px; padding: 0 14px; border-radius: 99px;
   color: var(--daempet); text-decoration: none; font-weight: 600; font-size: 15px;
   white-space: nowrap; transition: background-color .2s, color .2s;
 }
@@ -230,7 +230,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
   font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--daempet);
 }
 .info-etiket--med { color: var(--ai); }
-.info-etiket-tillaeg { font-weight: 600; letter-spacing: 0; text-transform: none; font-size: 13px; opacity: .85; }
+.info-etiket-tillaeg { font-weight: 600; letter-spacing: 0; text-transform: none; font-size: 13px; }
 .info-uden p:last-child { color: var(--daempet); font-size: 15.5px; }
 .info-med p:nth-child(2) { font-size: 17px; }
 .info-eksempel { font-style: italic; color: var(--daempet); }
@@ -261,7 +261,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 
 .forside-bund { padding-top: 40px; color: var(--daempet); font-size: 15px; display: grid; gap: 6px; justify-items: start; }
 
-.fejl { padding: 48px 0; display: grid; gap: 14px; }
+.fejlside { padding: 48px 0; display: grid; gap: 14px; }
 
 /* ---------- Forløb ---------- */
 
@@ -289,7 +289,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 }
 /* Samme størrelse som overskrifterne på fanerne (.forside-titel, .info-overskrift) */
 .scene-titel { font-size: 30px; line-height: 1.15; letter-spacing: -0.02em; font-weight: 700; text-wrap: balance; outline: none; }
-h1.scene-titel { margin-top: 24px; }
+.scene[data-type="intro"] .scene-titel { margin-top: 24px; }
 .scene-tekst { color: var(--daempet); font-size: 18px; }
 .scene[data-type="intro"] .scene-tekst { font-size: 20px; color: var(--blaek); }
 .scene > * { min-width: 0; }
@@ -368,6 +368,7 @@ h1.scene-titel { margin-top: 24px; }
 /* ---------- Klik-simulator ---------- */
 
 .sim { display: grid; gap: 12px; }
+.sim-note { padding: 10px 14px; border-radius: 12px; background: var(--hint-blid); font-size: 15px; }
 
 .sim-status {
   font-weight: 600; min-height: 1.55em;
@@ -524,10 +525,30 @@ h1.scene-titel { margin-top: 24px; }
 .kilde { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; padding: 3px 10px 3px 4px; border-radius: 99px; background: var(--flade); }
 .kilde b { width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; background: var(--ai); color: #FFFFFF; font-size: 11px; }
 
-/* Arbejde/Web-skift i Copilot-panelet */
-.cp-skift { margin-left: auto; display: inline-flex; padding: 3px; border-radius: 99px; background: var(--flade-2); font-size: 12px; font-weight: 600; }
-.cp-skift span { padding: 3px 10px; border-radius: 99px; color: var(--daempet); }
-.cp-skift .aktiv { background: var(--flade); color: var(--blaek); box-shadow: 0 1px 2px rgba(20, 20, 20, .1); }
+/* Work IQ-kontakt i Copilot-panelet */
+.cp-workiq {
+  margin-left: auto; display: inline-flex; align-items: center; gap: 8px;
+  padding: 4px 6px 4px 12px; border-radius: 99px; background: var(--flade-2); font-size: 12px; font-weight: 700;
+}
+.cp-workiq i { width: 30px; height: 18px; border-radius: 99px; background: var(--ai); position: relative; }
+.cp-workiq i::after { content: ""; position: absolute; top: 2px; right: 2px; width: 14px; height: 14px; border-radius: 50%; background: #FFFFFF; }
+
+/* Copilot-knappen i hjørnet af dokumentet (Word, Excel, PowerPoint) */
+.vindue-flade { position: relative; flex: 1; min-width: 0; display: grid; }
+.vindue-flade > .vindue-indhold { min-width: 0; }
+.vk.cp-hjoerne {
+  position: absolute; right: 14px; bottom: 14px; z-index: 1;
+  width: 52px; height: 52px; padding: 0; justify-content: center; border-radius: 50%;
+  background: var(--flade); border: 1px solid var(--linje); box-shadow: 0 6px 18px rgba(20, 20, 20, .18);
+}
+.vk.cp-hjoerne .ikon { font-size: 24px; color: var(--ai); }
+.vk.cp-hjoerne.aktiv { background: var(--ai-blid); }
+
+/* Lavere vindue, indtil Copilot er åbnet, så hjørneknappen kan ses uden at scrolle */
+.vindue--word:not(.panel-aaben) .vindue-krop,
+.vindue--excel:not(.panel-aaben) .vindue-krop,
+.vindue--powerpoint:not(.panel-aaben) .vindue-krop { min-height: 0; height: 300px; }
+.vindue:not(.panel-aaben) .vindue-flade > .vindue-indhold { overflow: hidden; min-height: 0; }
 
 /* ---------- Find fejlen ---------- */
 
@@ -552,7 +573,7 @@ h1.scene-titel { margin-top: 24px; }
 
 /* Copilot-panelet: bundark på mobil, sidepanel på bred skærm */
 .cp-panel {
-  position: absolute; left: 0; right: 0; bottom: 0;
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
   height: 88%;
   background: var(--flade); color: var(--blaek);
   border-radius: 18px 18px 0 0;
@@ -678,7 +699,7 @@ h1.scene-titel { margin-top: 24px; }
 .plads { border-radius: 6px; padding: 2px 4px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .plads-tom {
   display: inline-block; padding: 0 10px; border-radius: 99px; line-height: 1.6;
-  border: 1.5px dashed currentColor; font-size: 14px; font-weight: 600; opacity: .8;
+  border: 1.5px dashed currentColor; font-size: 14px; font-weight: 600;
 }
 .plads.fyldt { animation: ind .3s ease both; }
 .plads--hvem { color: var(--hvem); } .plads--hvem.fyldt { background: var(--hvem-blid); color: var(--blaek); }
@@ -857,6 +878,168 @@ h1.scene-titel { margin-top: 24px; }
 }
 .tid-samlet .ikon { font-size: 20px; color: var(--accent); margin-top: 2px; }
 .tid-samlet strong { color: var(--blaek); }
+
+/* ---------- Valg af Copilot ---------- */
+
+.vaelger { display: grid; gap: 10px; padding: 0 0 24px; }
+.vaelger-spm { font-weight: 600; }
+.vaelger-knapper { display: grid; grid-template-columns: 1.2fr 1.1fr 1fr; gap: 4px; padding: 4px; border-radius: 99px; background: var(--flade-2); max-width: 420px; }
+.vaelg-knap {
+  min-height: 40px; padding: 0 8px; border: 0; border-radius: 99px; cursor: pointer;
+  background: transparent; color: var(--daempet); font-weight: 600; font-size: 15px; white-space: nowrap;
+}
+.vaelg-knap[aria-pressed="true"] { background: var(--flade); color: var(--blaek); box-shadow: 0 1px 3px rgba(20, 20, 20, .12); }
+.gange-knap {
+  min-height: 44px; padding: 0 18px; border-radius: 99px; cursor: pointer;
+  border: 1.5px solid var(--linje); background: var(--flade); font-weight: 600; font-size: 15px;
+}
+.gange-knap[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--accent-tekst); }
+.vaelger-hjaelp { font-size: 14px; color: var(--daempet); }
+
+/* ---------- Kort og blokke på forsiden ---------- */
+
+.kort-link {
+  display: flex; align-items: center; gap: 14px;
+  margin-top: 12px; padding: 16px 18px; border-radius: var(--r);
+  color: var(--blaek); text-decoration: none;
+}
+.kort-link > span:nth-child(2) { display: grid; gap: 1px; flex: 1; min-width: 0; }
+.kort-link small { font-size: 14px; color: var(--daempet); }
+.kort-link > .ikon:first-child { font-size: 22px; }
+.kort-link:hover .raekke-pil { transform: translateX(3px); }
+.kort-link--genopfrisk { background: var(--hint-blid); }
+.kort-link--genopfrisk > .ikon:first-child { color: var(--hint); }
+.kort-link--fortsaet { background: var(--accent-blid); }
+.kort-link--fortsaet > .ikon:first-child { color: var(--accent); }
+
+.faerdig-kort { margin-top: 16px; padding: 20px; border-radius: var(--r); background: var(--godt-blid); display: grid; gap: 4px; }
+.faerdig-kort h2 { font-size: 20px; }
+
+.laaste-tekst { color: var(--daempet); padding: 6px 0; }
+
+.udfordring {
+  margin-top: 36px; padding: 22px 20px; border-radius: var(--r);
+  background: var(--flade); box-shadow: var(--skygge); display: grid; gap: 10px;
+}
+.udfordring h2 { font-size: 20px; line-height: 1.25; }
+.udfordring-prompt { padding: 12px 14px; border-radius: 12px; background: var(--ai-blid); }
+.udfordring-knapper { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.udfordring-klaret { display: inline-flex; align-items: center; gap: 8px; color: var(--godt); font-weight: 600; }
+.udfordring-link { font-size: 15px; }
+.udfordring-antal { font-size: 14px; color: var(--daempet); }
+
+.knap--stille-kant { background: var(--flade); border: 1.5px solid var(--linje); }
+.knap--stille-kant:hover { border-color: var(--accent); }
+.knap--lille { min-height: 40px; padding: 0 16px; font-size: 15px; background: var(--accent); color: var(--accent-tekst); }
+.knap.kopieret { background: var(--godt); color: #FFFFFF; }
+
+/* ---------- Skriv selv ---------- */
+
+.skriv { display: grid; gap: 12px; }
+.situation { padding: 14px 16px; border-radius: var(--r); background: var(--flade); box-shadow: var(--skygge); }
+.skriv-felt {
+  width: 100%; resize: vertical; min-height: 84px; padding: 14px 16px;
+  font: inherit; color: var(--blaek); background: var(--flade);
+  border: 2px solid var(--linje); border-radius: var(--r);
+}
+.skriv-felt:focus { outline: none; border-color: var(--ai); }
+.dele { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.del {
+  display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 99px;
+  border: 1.5px dashed var(--linje); font-size: 14px; font-weight: 700; color: var(--daempet);
+  transition: background-color .2s, border-color .2s, color .2s;
+}
+.del-prik { width: 10px; height: 10px; border-radius: 50%; border: 2px solid currentColor; }
+.del.med { border-style: solid; }
+.del.med .del-prik { background: currentColor; }
+.del--hvad.med { color: var(--hvad); background: var(--hvad-blid); border-color: var(--hvad); }
+.del--hvem.med { color: var(--hvem); background: var(--hvem-blid); border-color: var(--hvem); }
+.del--format.med { color: var(--format); background: var(--format-blid); border-color: var(--format); }
+.del--tone.med { color: var(--tone); background: var(--tone-blid); border-color: var(--tone); }
+.skriv-tip { font-size: 15px; color: var(--daempet); min-height: 1.5em; }
+.skriv-knapper { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
+.skriv-svar { display: grid; gap: 10px; }
+.skriv-svar:empty { display: none; }
+
+/* ---------- Sortér kortene ---------- */
+
+.sorter { display: grid; gap: 14px; }
+.sorter-taeller { font-size: 14px; color: var(--daempet); }
+.sorter-kort {
+  min-height: 130px; display: grid; place-items: center; text-align: center;
+  padding: 24px 20px; border-radius: var(--r); background: var(--flade); box-shadow: var(--skygge);
+  font-size: 19px; font-weight: 600; line-height: 1.4; border: 2px solid transparent; transition: border-color .2s;
+}
+.sorter-kort[data-svar="ja"] { border-color: var(--godt); }
+.sorter-kort[data-svar="nej"] { border-color: var(--hint); }
+.sorter-valg { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.sorter-knap {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 56px; border-radius: var(--r); border: 2px solid var(--linje); background: var(--flade);
+  font-weight: 700; cursor: pointer;
+}
+.sorter-knap--ja:hover { border-color: var(--godt); }
+.sorter-knap--nej:hover { border-color: var(--hint); }
+.sorter-knap--ja .ikon { color: var(--godt); }
+.sorter-obs { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; background: var(--hint); color: #FFFFFF; font-size: 13px; }
+.sorter > .knap { justify-self: start; }
+
+/* ---------- Gør det nu: plan ---------- */
+
+.chat-vej { border-top: 1px solid var(--linje); padding-top: 12px; }
+.chat-vej summary { cursor: pointer; font-weight: 600; min-height: 32px; }
+.chat-vej .skridt { margin-top: 12px; }
+.chat-vej-prompt { margin-top: 10px; font-style: italic; color: var(--daempet); }
+.ser-anderledes { font-size: 14px; color: var(--daempet); }
+.plan { display: grid; gap: 12px; padding-top: 24px; border-top: 1px solid var(--linje); }
+.plan-titel { margin: 0; font-size: 20px; }
+.plan-tekst { color: var(--daempet); }
+.plan-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip[aria-pressed="true"] { background: var(--ai); border-color: var(--ai); color: #FFFFFF; }
+.chip[aria-pressed="true"]:hover { background: var(--ai); }
+.plan-egen { display: flex; flex-wrap: wrap; gap: 8px; }
+.plan-felt { min-height: 44px; padding: 0 12px; font: inherit; border: 1.5px solid var(--linje); border-radius: 10px; background: var(--flade); color: var(--blaek); }
+.plan-saetning { font-size: 18px; }
+.plan > .knap { justify-self: start; }
+
+/* ---------- Tid sparet: hvor tit ---------- */
+
+.gange { display: grid; gap: 10px; }
+.gange p { font-weight: 600; }
+.gange-valg { display: flex; flex-wrap: wrap; gap: 8px; }
+.gange-knap { min-width: 52px; font-variant-numeric: tabular-nums; }
+
+/* ---------- Promptsamling ---------- */
+
+.soeg {
+  width: 100%; min-height: 48px; padding: 0 18px; font: inherit; color: var(--blaek);
+  background: var(--flade); border: 1.5px solid var(--linje); border-radius: 99px;
+}
+.filtre { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 0 6px; }
+.prompt-liste, .mine-liste { list-style: none; margin: 0; padding: 0; }
+.prompt-kort { display: grid; gap: 10px; padding: 20px 0; border-bottom: 1px solid var(--linje); }
+.prompt-kort-top { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+.prompt-kort h2 { font-size: 17px; line-height: 1.35; }
+.prompt-kort-meta { font-size: 13px; color: var(--daempet); }
+.prompt-kort-tekst { padding: 12px 14px; border-radius: 12px; background: var(--ai-blid); overflow-wrap: anywhere; }
+.prompt-kort-bund { display: flex; align-items: center; gap: 16px; }
+.stjerne { flex: none; width: 44px; height: 44px; border: 0; background: none; cursor: pointer; font-size: 22px; color: var(--daempet); border-radius: 50%; display: grid; place-items: center; }
+.stjerne[aria-pressed="true"] { color: var(--hint); }
+.stjerne[aria-pressed="true"] svg path { fill: currentColor; }
+.prompt-tom, .prompt-skjulte { padding: 20px 0; color: var(--daempet); }
+.mine { display: grid; gap: 10px; margin-top: 40px; }
+.mine h2 { font-size: 20px; }
+.mine > p { color: var(--daempet); font-size: 15px; }
+.mine > .knap { justify-self: start; }
+
+/* ---------- Info: uden licens ---------- */
+
+.info-gratis { display: grid; gap: 10px; padding: 28px 0 0; }
+.info-gratis h2 { font-size: 19px; }
+.info-gratis ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.info-gratis li { display: flex; gap: 10px; align-items: baseline; }
+.info-gratis .ikon { color: var(--godt); }
+.info-tjekket { font-size: 14px; color: var(--daempet); padding-top: 20px; }
 
 /* ---------- Mindre bevægelse ---------- */
 

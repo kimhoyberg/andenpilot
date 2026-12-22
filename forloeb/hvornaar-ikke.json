@@ -1,0 +1,110 @@
+{
+  "titel": "Hvornår skal du ikke bruge Copilot?",
+  "varighed": 4,
+  "program": "Alle programmer",
+  "trin": [
+    {
+      "type": "intro",
+      "tekst": "Copilot er god til meget, men ikke til alt. Du lærer at mærke forskel på et øjeblik."
+    },
+    {
+      "type": "sorter",
+      "titel": "God idé eller tænk dig om?",
+      "tekst": "Otte situationer fra en kontorhverdag. Vælg for hver.",
+      "ja": "God idé",
+      "nej": "Tænk dig om",
+      "kort": [
+        {
+          "tekst": "Få et udkast til en invitation til julefrokosten.",
+          "god": true,
+          "forklaring": "Et udkast, du selv retter til, er et perfekt sted at bruge Copilot."
+        },
+        {
+          "tekst": "Indsætte en liste med kollegers helbredsoplysninger for at få den sorteret.",
+          "god": false,
+          "forklaring": "Følsomme oplysninger kræver særlig omtanke. Følg jeres regler, og spørg IT eller din leder."
+        },
+        {
+          "tekst": "Opsummere en lang rapport, før du selv læser de vigtigste afsnit.",
+          "god": true,
+          "forklaring": "Du får overblik hurtigt og læser selv det, der betyder noget."
+        },
+        {
+          "tekst": "Lade Copilot afgøre, om en medarbejder skal have en advarsel.",
+          "god": false,
+          "forklaring": "Beslutninger om mennesker skal et menneske træffe."
+        },
+        {
+          "tekst": "Få tre forslag til en overskrift til nyhedsbrevet.",
+          "god": true,
+          "forklaring": "Idéer og varianter er Copilot rigtig god til."
+        },
+        {
+          "tekst": "Sende tal fra Copilot direkte til ledelsen uden at tjekke dem.",
+          "god": false,
+          "forklaring": "Tal skal altid tjekkes mod kilden."
+        },
+        {
+          "tekst": "Få et svært brev forklaret i almindeligt dansk.",
+          "god": true,
+          "forklaring": "God hjælp til at forstå. Er det vigtigt, så tjek med en kollega."
+        },
+        {
+          "tekst": "Spørge om nye skatteregler og handle på svaret uden at tjekke.",
+          "god": false,
+          "forklaring": "Regler ændrer sig, og Copilot kan tage fejl. Brug den officielle kilde."
+        }
+      ]
+    },
+    {
+      "type": "quiz",
+      "spoergsmaal": "Et svar lyder rigtigt, men du er i tvivl. Hvad gør du?",
+      "svar": [
+        "Sender det alligevel",
+        "Tjekker kilden eller spørger en kollega",
+        "Spørger Copilot, om den er sikker, og stoler på det"
+      ],
+      "rigtigt": 1,
+      "forklaring": "Copilot kan lyde sikker, selv når den tager fejl. En kilde eller en kollega er facit."
+    },
+    {
+      "type": "goer-det",
+      "titel": "Tre spørgsmål, før du sender",
+      "tekst": "Stil dig selv dem næste gang.",
+      "trin": [
+        "Må de oplysninger deles med Copilot efter jeres regler?",
+        "Har jeg tjekket **tal, navne og datoer**?",
+        "Ville jeg stå ved det, hvis nogen spurgte?"
+      ],
+      "prompt": "Hvad er du mest usikker på i dit svar, og hvad bør jeg selv tjekke?",
+      "opgave": "stiller jeg mig de tre spørgsmål, før jeg sender noget fra Copilot"
+    },
+    {
+      "type": "slut",
+      "titel": "Godt klaret",
+      "tekst": "Nu ved du, hvornår du skal bruge Copilot – og hvornår du skal tænke dig om."
+    }
+  ],
+  "genopfrisk": [
+    {
+      "spoergsmaal": "Hvad bør du ikke uden videre lægge ind i Copilot?",
+      "svar": [
+        "Følsomme personoplysninger",
+        "En mødeindkaldelse",
+        "En overskrift"
+      ],
+      "rigtigt": 0,
+      "forklaring": "Følg jeres regler for følsomme oplysninger."
+    },
+    {
+      "spoergsmaal": "Hvem træffer beslutninger om mennesker?",
+      "svar": [
+        "Copilot",
+        "Et menneske",
+        "Den, der skriver hurtigst"
+      ],
+      "rigtigt": 1,
+      "forklaring": "Copilot kan hjælpe med tekst, men ansvaret er dit."
+    }
+  ]
+}

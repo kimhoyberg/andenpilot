@@ -1,16 +1,35 @@
 {
   "grupper": [
     {
+      "titel": "Kom godt i gang",
+      "forloeb": [
+        "skriv-en-god-prompt"
+      ]
+    },
+    {
       "titel": "Møder og mails",
-      "forloeb": ["teams-referat", "hvad-har-jeg-misset", "svaer-mail", "forbered-moede"]
+      "forloeb": [
+        "teams-referat",
+        "hvad-har-jeg-misset",
+        "svaer-mail",
+        "forbered-moede"
+      ]
     },
     {
       "titel": "Dokumenter og tal",
-      "forloeb": ["find-i-filer", "langt-dokument", "dokument-til-praesentation", "spoerg-regnearket"]
+      "forloeb": [
+        "find-i-filer",
+        "langt-dokument",
+        "dokument-til-praesentation",
+        "spoerg-regnearket"
+      ]
     },
     {
       "titel": "Brug Copilot klogt",
-      "forloeb": ["naar-copilot-tager-fejl"]
+      "forloeb": [
+        "naar-copilot-tager-fejl",
+        "hvornaar-ikke"
+      ]
     }
   ]
 }

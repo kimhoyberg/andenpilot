@@ -1,0 +1,67 @@
+{
+  "udfordringer": [
+    {
+      "titel": "Et nej uden dårlig samvittighed",
+      "tekst": "Skriv et pænt nej til noget, du har udskudt at svare på.",
+      "prompt": "Skriv et venligt nej til [hvem] om [hvad]. Foreslå en anden mulighed. Højst fem linjer.",
+      "forloeb": "svaer-mail"
+    },
+    {
+      "titel": "Forstå det på et minut",
+      "tekst": "Find en lang tekst, du skal læse, og få den opsummeret.",
+      "prompt": "Opsummer teksten i fem korte punkter, og fortæl, hvad jeg skal gøre.",
+      "forloeb": "langt-dokument"
+    },
+    {
+      "titel": "Ryd op i indbakken",
+      "tekst": "Få overblik over din længste mailtråd.",
+      "prompt": "Opsummer tråden, og fortæl mig, hvad jeg selv skal gøre og hvornår.",
+      "forloeb": "hvad-har-jeg-misset"
+    },
+    {
+      "titel": "Enkelt sprog",
+      "tekst": "Gør en tekst, du selv har skrevet, nemmere at forstå.",
+      "prompt": "Skriv denne tekst om i et enkelt og venligt sprog: [indsæt tekst]",
+      "forloeb": "skriv-en-god-prompt"
+    },
+    {
+      "titel": "Fem idéer på et øjeblik",
+      "tekst": "Brug Copilot til at få idéer, du selv vælger imellem.",
+      "prompt": "Giv mig fem idéer til [opgave]. Kort beskrevet, og sig, hvilken der er nemmest.",
+      "forloeb": "skriv-en-god-prompt"
+    },
+    {
+      "titel": "Tjek før du sender",
+      "tekst": "Find et svar fra Copilot, og kontrollér to tal eller datoer mod kilden.",
+      "prompt": "Vis mig præcis, hvor i kilden du har det fra.",
+      "forloeb": "naar-copilot-tager-fejl"
+    },
+    {
+      "titel": "Spørg dit regneark",
+      "tekst": "Stil ét spørgsmål til et regneark, du bruger.",
+      "prompt": "Hvad er de tre vigtigste ting, jeg skal vide om tallene?",
+      "forloeb": "spoerg-regnearket"
+    },
+    {
+      "titel": "Referat uden noter",
+      "tekst": "Lad Copilot lave referatet af ét møde i denne uge.",
+      "prompt": "Lav et kort referat i punktform. Tag beslutninger med, hvem der gør hvad, og hvad vi mangler at beslutte.",
+      "forloeb": "teams-referat",
+      "kraever": "licens"
+    },
+    {
+      "titel": "Mød forberedt op",
+      "tekst": "Lad Copilot gøre dig klar til et møde.",
+      "prompt": "Forbered mig til mødet [mødet]. Giv mig baggrunden, hvad der er besluttet, og hvad der er åbent.",
+      "forloeb": "forbered-moede",
+      "kraever": "licens"
+    },
+    {
+      "titel": "Find det, du leder efter",
+      "tekst": "Spørg om en aftale, du plejer at lede efter i mails.",
+      "prompt": "Hvad har vi aftalt om [sagen]? Vis, hvor du har det fra.",
+      "forloeb": "find-i-filer",
+      "kraever": "licens"
+    }
+  ]
+}

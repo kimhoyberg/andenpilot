@@ -1,0 +1,100 @@
+{
+  "titel": "Skriv en god prompt",
+  "varighed": 5,
+  "program": "Alle programmer",
+  "trin": [
+    {
+      "type": "intro",
+      "tekst": "En prompt er det, du skriver til Copilot. Med fire små dele rammer du plet første gang."
+    },
+    {
+      "type": "video",
+      "titel": "Se det i Copilot Chat",
+      "tekst": "Se forskellen på en kort og en god prompt.",
+      "fil": "media/skriv-en-god-prompt.mp4",
+      "beskrivelse": "Copilot Chat: Skriv først »Invitation«, og vis det svage svar. Skriv derefter en god prompt med Hvad, Hvem, Format og Tone, og vis det bedre svar. 15–20 sekunder, uden lyd."
+    },
+    {
+      "type": "valg",
+      "titel": "Hvilken prompt virker bedst?",
+      "tekst": "Du skal invitere kollegerne til fredagskaffe. Vælg en prompt.",
+      "a": {
+        "prompt": "Invitation til fredagskaffe",
+        "svar": "Kære alle\nI inviteres til fredagskaffe. Vi glæder os til at se jer."
+      },
+      "b": {
+        "prompt": "Skriv en kort, hyggelig invitation til kollegerne om fredagskaffe kl. 14 i kantinen. Højst fire linjer.",
+        "svar": "Hej alle\nFredag kl. 14 er der kaffe og kage i kantinen.\nKom, som I er – vi ses!"
+      },
+      "bedst": "b",
+      "forklaring": "B fortæller **hvad**, **hvem**, **format** og **tone**. Så skal Copilot ikke gætte."
+    },
+    {
+      "type": "skriv",
+      "titel": "Skriv din egen",
+      "tekst": "Prøv selv med en ny opgave.",
+      "situation": "En ny kollega starter mandag. Du vil have en **velkomstmail** til dem.",
+      "eksempel": "Skriv en kort og venlig velkomstmail til en ny kollega, der starter mandag kl. 9. Fortæl, at vi spiser frokost sammen kl. 12.",
+      "svar": {
+        "tyndt": "Velkommen til. Vi er glade for, at du er her.",
+        "godt": "**Velkommen til holdet!**\nVi glæder os til at se dig mandag kl. 9.\nKl. 12 spiser vi frokost sammen, så du kan hilse på alle.\n\nDe bedste hilsner"
+      }
+    },
+    {
+      "type": "quiz",
+      "spoergsmaal": "Copilots svar er for langt og formelt. Hvad gør du?",
+      "svar": [
+        "Giver op",
+        "Skriver: »Gør det kortere og mere uformelt«",
+        "Starter helt forfra på en ny computer"
+      ],
+      "rigtigt": 1,
+      "forklaring": "Du kan bare svare Copilot og bede om en ændring. Det er en samtale."
+    },
+    {
+      "type": "goer-det",
+      "titel": "Prøv det på din næste opgave",
+      "tekst": "Vælg noget, du alligevel skal skrive i dag.",
+      "trin": [
+        "Åbn **Copilot Chat**.",
+        "Sæt prompten ind, og ret det i [klammer].",
+        "Bed om én ændring, hvis svaret ikke rammer helt."
+      ],
+      "prompt": "Skriv [en mail / en invitation / en besked] til [hvem] om [hvad]. Hold det kort, og brug en venlig tone.",
+      "opgave": "prøver jeg at skrive en prompt med Hvad, Hvem, Format og Tone"
+    },
+    {
+      "type": "tid",
+      "titel": "Færre forsøg, hurtigere i mål",
+      "foerTekst": "At rette til i flere omgange tager ca.",
+      "normaltEtiket": "Uklar prompt",
+      "medEtiket": "God prompt",
+      "normalt": 10,
+      "medCopilot": 4,
+      "gangePrMaaned": 4,
+      "hvad": "at få et brugbart svar"
+    }
+  ],
+  "genopfrisk": [
+    {
+      "spoergsmaal": "Hvilken prompt fortæller Copilot mest?",
+      "svar": [
+        "Mail",
+        "Skriv en kort, venlig mail til en kunde om et nyt mødetidspunkt",
+        "Hjælp mig"
+      ],
+      "rigtigt": 1,
+      "forklaring": "Den siger hvad, til hvem, hvor langt og hvordan det skal lyde."
+    },
+    {
+      "spoergsmaal": "Svaret rammer ved siden af. Hvad er nemmest?",
+      "svar": [
+        "Bede om en ændring",
+        "Lukke programmet",
+        "Skrive det hele selv"
+      ],
+      "rigtigt": 0,
+      "forklaring": "Fortæl, hvad der skal være anderledes. Copilot husker samtalen."
+    }
+  ]
+}

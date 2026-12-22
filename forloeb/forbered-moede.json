@@ -12,7 +12,7 @@
       "titel": "Se det i Copilot Chat",
       "tekst": "Se, hvordan man beder Copilot om at gøre en klar til et møde.",
       "fil": "media/forbered-moede.mp4",
-      "beskrivelse": "Copilot i Teams eller på microsoft365.com med Arbejde valgt: Skriv »Forbered mig til mit møde …«, og vis svaret med baggrund, beslutninger og åbne punkter fra mails og filer. 15 sekunder, uden lyd."
+      "beskrivelse": "Copilot-appen med Work IQ slået til: Skriv »Forbered mig til mit møde …«, og vis svaret med baggrund, beslutninger og åbne punkter fra mails og filer. 15 sekunder, uden lyd."
     },
     {
       "type": "byg",
@@ -64,11 +64,12 @@
       "titel": "Prøv det før dit næste møde",
       "tekst": "Find dit næste møde i kalenderen.",
       "trin": [
-        "Åbn Copilot i Teams eller på microsoft365.com, og vælg **Arbejde**.",
+        "Åbn Copilot-appen (i Teams eller på microsoft365.com), og tjek at **Work IQ** er slået til.",
         "Sæt prompten ind, og skriv mødets navn i stedet for [mødet].",
         "Læs svaret fem minutter før mødet."
       ],
-      "prompt": "Forbered mig til mødet [mødet]. Giv mig baggrunden, hvad der er besluttet, og hvad der er åbent – kort og i punktform."
+      "prompt": "Forbered mig til mødet [mødet]. Giv mig baggrunden, hvad der er besluttet, og hvad der er åbent – kort og i punktform.",
+      "opgave": "beder jeg Copilot om at gøre mig klar til mødet"
     },
     {
       "type": "tid",
@@ -78,5 +79,28 @@
       "gangePrMaaned": 4,
       "hvad": "at forberede dig til et møde"
     }
-  ]
+  ],
+  "genopfrisk": [
+    {
+      "spoergsmaal": "Hvad er godt at bede om før et møde?",
+      "svar": [
+        "Baggrund, beslutninger og det, der er åbent",
+        "En vittighed",
+        "Hele arkivet"
+      ],
+      "rigtigt": 0,
+      "forklaring": "Så ved du, hvad der allerede er besluttet, og hvad I skal tale om."
+    },
+    {
+      "spoergsmaal": "Hvad kan Copilot bruge, når den forbereder dig?",
+      "svar": [
+        "Alt i virksomheden",
+        "Det, du selv har adgang til",
+        "Kun det, der ligger på din computer"
+      ],
+      "rigtigt": 1,
+      "forklaring": "Copilot respekterer de adgange, du allerede har."
+    }
+  ],
+  "kraever": "licens"
 }

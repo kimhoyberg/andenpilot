@@ -12,7 +12,7 @@
       "titel": "Se det i Excel",
       "tekst": "Se, hvordan man spørger Copilot om tallene i Excel.",
       "fil": "media/spoerg-regnearket.mp4",
-      "beskrivelse": "Excel: Åbn et regneark med en tabel, klik på Copilot, og skriv et spørgsmål om tallene. Vis svaret, fx et diagram eller en ny kolonne. 15 sekunder, uden lyd."
+      "beskrivelse": "Excel: Åbn et regneark med en tabel, klik på Copilot-knappen i hjørnet, og skriv et spørgsmål om tallene. Vis svaret. 15 sekunder, uden lyd."
     },
     {
       "type": "simulator",
@@ -93,19 +93,15 @@
       "faerdig": "Flot! Ingen formler – bare et spørgsmål. Prøv gerne de andre forslag også."
     },
     {
-      "type": "valg",
-      "titel": "Hvilket spørgsmål giver det bedste svar?",
-      "tekst": "Vælg det, du tror virker bedst. Så ser du begge svar.",
-      "a": {
-        "prompt": "Udgifter?",
-        "svar": "Regnearket viser kontorets udgifter fra januar til juni, fordelt på kontorartikler, kaffe og frugt og rengøring."
-      },
-      "b": {
-        "prompt": "Hvilken udgift er steget mest fra januar til juni? Vis det i kroner og procent.",
-        "svar": "**Kaffe og frugt** er steget mest:\n- Fra 1.800 kr. i januar til 2.600 kr. i juni\n- Det er 800 kr. mere – en stigning på ca. 44 %\n\nKontorartikler er faldet, og rengøringen er steget 4 %."
-      },
-      "bedst": "b",
-      "forklaring": "Et præcist spørgsmål giver et præcist svar. Fortæl Copilot, **hvad du vil vide**, og **hvordan du vil have det vist**."
+      "type": "skriv",
+      "titel": "Stil dit eget spørgsmål",
+      "tekst": "Skriv, hvad du gerne vil vide om udgifterne.",
+      "situation": "Din leder vil vide, **hvilken udgift der er steget mest** i første halvår.",
+      "eksempel": "Vis mig i en kort liste, hvilken udgift der er steget mest fra januar til juni, i kroner og procent. Skriv i et enkelt sprog til min leder.",
+      "svar": {
+        "tyndt": "Regnearket viser kontorets udgifter fra januar til juni, fordelt på tre typer.",
+        "godt": "**Kaffe og frugt** er steget mest:\n- Fra 1.800 kr. til 2.600 kr.\n- Det er 800 kr. mere, ca. 44 %"
+      }
     },
     {
       "type": "quiz",
@@ -125,9 +121,18 @@
       "trin": [
         "Sørg for, at filen er gemt i OneDrive eller SharePoint.",
         "Markér dine data, og vælg **Formatér som tabel**, hvis de ikke allerede er det.",
-        "Klik på **Copilot** på fanen **Hjem**, og sæt prompten ind."
+        "Klik på **Copilot**-knappen i hjørnet (eller **Alt + C**), og sæt prompten ind."
       ],
-      "prompt": "Hvad er de tre vigtigste ting, jeg skal vide om tallene i denne tabel?"
+      "prompt": "Hvad er de tre vigtigste ting, jeg skal vide om tallene i denne tabel?",
+      "chat": {
+        "trin": [
+          "Åbn **Copilot Chat** (i Teams eller på microsoft365.com).",
+          "Vedhæft regnearket med klipsen eller **+**.",
+          "Sæt prompten ind, og tjek tallene mod dit ark."
+        ],
+        "prompt": "Hvad er de tre vigtigste ting, jeg skal vide om tallene i denne tabel?"
+      },
+      "opgave": "spørger jeg Copilot om tallene i et regneark, jeg bruger"
     },
     {
       "type": "tid",
@@ -136,6 +141,28 @@
       "medCopilot": 10,
       "gangePrMaaned": 2,
       "hvad": "at finde svar i et regneark"
+    }
+  ],
+  "genopfrisk": [
+    {
+      "spoergsmaal": "Hvad hjælper Copilot med at forstå dine tal?",
+      "svar": [
+        "Tydelige overskrifter i en tabel",
+        "Mange farver",
+        "Flere faner"
+      ],
+      "rigtigt": 0,
+      "forklaring": "En tabel med klare overskrifter gør svarene bedre."
+    },
+    {
+      "spoergsmaal": "Hvilket spørgsmål er bedst?",
+      "svar": [
+        "Tal?",
+        "Hvilken udgift er steget mest, i kroner?",
+        "Hjælp"
+      ],
+      "rigtigt": 1,
+      "forklaring": "Jo mere præcist du spørger, jo bedre svar."
     }
   ]
 }

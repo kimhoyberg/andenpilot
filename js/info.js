@@ -48,6 +48,10 @@ export function infoSide(d, forloeb) {
 
     h('ol', { class: 'info-liste' }, raekker),
 
+    d.gratis ? h('section', { class: 'info-gratis' },
+      h('h2', {}, d.gratis.titel),
+      h('ul', {}, (d.gratis.punkter || []).map((p) => h('li', {}, ikon('flueben'), h('span', {}, formateret(p)))))) : null,
+
     d.sikkerhed ? h('section', { class: 'info-sikkerhed' },
       h('h2', {}, d.sikkerhed.titel),
       h('p', {}, formateret(d.sikkerhed.tekst))) : null,
@@ -56,6 +60,8 @@ export function infoSide(d, forloeb) {
       h('p', { class: 'etiket' }, d.forbehold.etiket),
       h('h2', {}, d.forbehold.titel),
       h('p', {}, formateret(d.forbehold.tekst))) : null,
+
+    d.tjekket ? h('p', { class: 'info-tjekket' }, d.tjekket) : null,
 
     h('p', { class: 'info-videre' },
       h('a', { class: 'knap knap--primaer', href: '#' }, 'Gå til forløbene', ikon('pil'))),

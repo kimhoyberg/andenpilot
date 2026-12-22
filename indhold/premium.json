@@ -3,30 +3,36 @@
   "titel": "Copilot Chat kender internettet.",
   "titelFremhaevet": "Copilot med licens kender også dit arbejde.",
   "tekst": "Hvad får du med en Copilot-licens i stedet for Copilot Chat?",
-  "uden": { "navn": "Copilot Chat", "under": "Følger med Microsoft 365" },
-  "med": { "navn": "Copilot med licens", "under": "Premium – ekstra licens" },
+  "uden": {
+    "navn": "Copilot Chat",
+    "under": "Følger med Microsoft 365"
+  },
+  "med": {
+    "navn": "Copilot med licens",
+    "under": "Premium – ekstra licens"
+  },
   "raekker": [
     {
       "titel": "Den kan bruge dit arbejde",
-      "uden": "Har ikke samme adgang til din arbejdskontekst. Du skal oftere selv give den det materiale, den skal arbejde med.",
-      "udenMaerke": "Du leder, den svarer",
+      "uden": "Svarer ud fra internettet og de filer, du selv vedhæfter eller indsætter. I Outlook kan den også bruge din indbakke og kalender, dog mere begrænset.",
+      "udenMaerke": "Du viser den, hvad den skal bruge",
       "med": "Den kan finde og bruge oplysninger fra dine mails, møder, chats og filer, som du allerede har adgang til.",
       "eksempel": "Hvad står der i vores interne vejledning om aktindsigt?",
       "forloeb": "find-i-filer"
     },
     {
       "titel": "Mere Copilot i Word, Excel og PowerPoint",
-      "uden": "Copilot kan være tilgængelig i programmerne, men har ikke samme adgang til din øvrige arbejdskontekst. Du skal derfor oftere selv give den det materiale, den skal arbejde med.",
-      "udenMaerke": "Du giver den konteksten",
-      "med": "Copilot arbejder direkte med det dokument, du har åbent. Den kan fx hjælpe med at skrive, rette, analysere og opsummere.",
+      "uden": "Copilot er ikke altid med i programmerne. Det afhænger bl.a. af, hvor stor virksomheden er. Du kan altid vedhæfte filen i Copilot Chat.",
+      "udenMaerke": "Du tager filen med hen til Copilot",
+      "med": "Copilot arbejder direkte i det dokument, regneark eller slideshow, du har åbent. Den kan skrive, rette, analysere og opsummere.",
       "eksempel": "Gør afsnit 2 kortere og venligere.",
       "forloeb": "langt-dokument"
     },
     {
       "titel": "Den hjælper med møderne",
-      "uden": "Ingen hjælp med Teams-møder, medmindre du selv skaffer og indsætter en udskrift.",
+      "uden": "Ingen Copilot-referater af dine møder, medmindre du selv indsætter en udskrift i chatten.",
       "udenMaerke": "Du tager noter",
-      "med": "Den kan hjælpe under og efter Teams-møder med fx opsummering, beslutninger og opfølgningspunkter.",
+      "med": "Den kan hjælpe under og efter Teams-møder med opsummering, beslutninger og opfølgning.",
       "eksempel": "Hvad blev besluttet, og hvad skal jeg gøre?",
       "forloeb": "teams-referat"
     }
@@ -39,5 +45,14 @@
     "etiket": "Forbeholdet",
     "titel": "Copilot er ikke klogere end jeres filstruktur.",
     "tekst": "Copilot kan som udgangspunkt kun finde det, du allerede har adgang til. Men er adgangen til SharePoint, Teams eller OneDrive for bred, gør Copilot også de oplysninger lettere at finde."
-  }
+  },
+  "gratis": {
+    "titel": "Det får du også uden licens",
+    "punkter": [
+      "Skrive, forklare og få idéer i **Copilot Chat**.",
+      "Vedhæfte en fil og stille spørgsmål til den.",
+      "Få hjælp i **Outlook** til udkast og opsummeringer."
+    ]
+  },
+  "tjekket": "Tjekket i december 2026. Microsoft ændrer ofte på det, så spørg IT om, hvad der gælder hos jer."
 }

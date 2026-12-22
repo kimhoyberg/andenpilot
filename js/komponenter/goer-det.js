@@ -1,58 +1,32 @@
-// "Gør det nu": en konkret opgave i brugerens eget program og en knap,
-// der kopierer prompten.
+// "Gør det nu": en konkret opgave i brugerens eget program, en knap der
+// kopierer prompten, og en plan for hvornår man gør det.
 //
 // Datafelter: trin[] (korte skridt), prompt
+// Valgfrit: chat{ trin[], prompt } – bruges, når brugeren kun har Copilot Chat
+//           opgave – slutningen på "Når …, så <opgave>"
 
-import { h, ikon, formateret } from '../dom.js';
+import { h, formateret, kopiKnap } from '../dom.js';
+import { copilotValg } from '../lager.js';
+import { plan } from './plan.js';
 
-async function kopier(tekst) {
-  try {
-    if (navigator.clipboard && window.isSecureContext) {
-      await navigator.clipboard.writeText(tekst);
-      return true;
-    }
-  } catch { /* prøv reserveløsningen */ }
-  try {
-    const ta = h('textarea', { class: 'sr', readonly: true });
-    ta.value = tekst;
-    document.body.append(ta);
-    ta.select();
-    const ok = document.execCommand('copy');
-    ta.remove();
-    return ok;
-  } catch {
-    return false;
-  }
-}
-
-export function goerDet(trin) {
-  const promptTekst = h('p', { class: 'prompt-tekst' }, trin.prompt || '');
-  const besked = h('span', { class: 'kopi-besked', 'aria-live': 'polite' });
-  const knap = h('button', {
-    class: 'knap knap--primaer', type: 'button',
-    onclick: async () => {
-      const ok = await kopier(trin.prompt || '');
-      if (ok) {
-        besked.textContent = 'Kopieret! Sæt den ind i Copilot.';
-        knap.classList.add('kopieret');
-      } else {
-        // Markér teksten, så man selv kan kopiere den
-        const r = document.createRange();
-        r.selectNodeContents(promptTekst);
-        const s = window.getSelection();
-        s.removeAllRanges();
-        s.addRange(r);
-        besked.textContent = 'Teksten er markeret. Kopiér den selv (Ctrl+C eller hold fingeren på den).';
-      }
-    },
-  }, ikon('kopi'), 'Kopiér prompten');
+export function goerDet(trin, ctx) {
+  const kunChat = copilotValg() === 'chat' && trin.chat;
+  const skridt = (kunChat ? trin.chat.trin : trin.trin) || [];
+  const prompt = (kunChat ? trin.chat.prompt : null) || trin.prompt || '';
+  const promptTekst = h('p', { class: 'prompt-tekst' }, prompt);
 
   return h('div', { class: 'goer-det' },
-    trin.trin && trin.trin.length
-      ? h('ol', { class: 'skridt' }, trin.trin.map((s) => h('li', {}, h('span', {}, formateret(s)))))
-      : null,
+    skridt.length ? h('ol', { class: 'skridt' }, skridt.map((s) => h('li', {}, h('span', {}, formateret(s))))) : null,
     h('figure', { class: 'prompt-boks' },
       h('figcaption', {}, 'Din prompt'),
       promptTekst),
-    h('div', { class: 'kopi-raekke' }, knap, besked));
+    h('div', { class: 'kopi-raekke' }, kopiKnap(() => prompt, { navn: 'Kopiér prompten', vis: promptTekst })),
+    !kunChat && trin.chat && copilotValg() !== 'licens'
+      ? h('details', { class: 'chat-vej' },
+        h('summary', {}, 'Har du kun Copilot Chat?'),
+        h('ol', { class: 'skridt' }, (trin.chat.trin || []).map((s) => h('li', {}, h('span', {}, formateret(s))))),
+        trin.chat.prompt ? h('p', { class: 'chat-vej-prompt' }, `“${trin.chat.prompt}”`) : null)
+      : null,
+    h('p', { class: 'ser-anderledes' }, 'Microsoft flytter tit rundt på knapperne. Ser det anderledes ud hos dig, så kig efter Copilot-ikonet.'),
+    plan({ titel: ctx.forloeb.titel, prompt, opgave: trin.opgave }));
 }

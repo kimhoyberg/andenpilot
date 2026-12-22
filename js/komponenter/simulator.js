@@ -8,14 +8,16 @@
 
 import { h, ikon, formateret } from '../dom.js';
 import { skrivFrem } from './copilot-svar.js';
+import { tjekPrompt, naesteTip } from '../prompttjek.js';
+import { copilotValg } from '../lager.js';
 
 const APPS = {
   teams: { etiket: 'Møde', knapper: ['Chat', 'Personer', 'Reager', 'Del skærm', 'Copilot', 'Forlad'] },
   outlook: { etiket: 'Mail', knapper: ['Ny mail', 'Svar', 'Videresend', 'Slet', 'Copilot'] },
-  word: { etiket: 'Dokument', knapper: ['Filer', 'Indsæt', 'Layout', 'Gennemse', 'Copilot'] },
+  word: { etiket: 'Dokument', knapper: ['Filer', 'Indsæt', 'Layout', 'Gennemse'], hjoerne: true },
   chat: { etiket: 'Start', knapper: ['Hjem', 'Mail', 'Kalender', 'Filer', 'Copilot'] },
-  powerpoint: { etiket: 'Præsentation', knapper: ['Filer', 'Indsæt', 'Design', 'Animationer', 'Copilot'] },
-  excel: { etiket: 'Regneark', knapper: ['Filer', 'Indsæt', 'Formler', 'Data', 'Copilot'] },
+  powerpoint: { etiket: 'Præsentation', knapper: ['Filer', 'Indsæt', 'Design', 'Animationer'], hjoerne: true },
+  excel: { etiket: 'Regneark', knapper: ['Filer', 'Indsæt', 'Formler', 'Data'], hjoerne: true },
 };
 
 const FARVER = ['#C9E4DE', '#F2D7C4', '#D7DDF4', '#EADCF0', '#F3E7B8', '#D4E8C9'];
@@ -35,7 +37,7 @@ function teamsIndhold(v) {
   return h('div', { class: 'moede' },
     h('div', { class: 'moede-fliser' },
       deltagere.map((d, i) => h('div', { class: 'flise' }, avatar(d, i), h('span', { class: 'flise-navn' }, d)))),
-    h('div', { class: 'udskrift' },
+    h('div', { class: 'udskrift', tabindex: '0', role: 'region', 'aria-label': 'Udskrift af mødet' },
       h('p', { class: 'udskrift-titel' },
         h('span', { class: 'prik-roed', 'aria-hidden': 'true' }), 'Transskription er slået til'),
       (v.udskrift || []).map((l) =>
@@ -94,9 +96,9 @@ function powerpointIndhold(v) {
 function excelIndhold(v) {
   const t = v.tabel || { kolonner: [], raekker: [] };
   const bogstav = (i) => String.fromCharCode(65 + i);
-  return h('div', { class: 'regneark' },
+  return h('div', { class: 'regneark', tabindex: '0', role: 'region', 'aria-label': 'Regnearket' },
     h('table', {},
-      h('thead', {}, h('tr', {}, h('th', { class: 'hjoerne' }), t.kolonner.map((_, i) => h('th', {}, bogstav(i))))),
+      h('thead', {}, h('tr', {}, h('th', { class: 'hjoerne' }, h('span', { class: 'sr' }, 'Række')), t.kolonner.map((_, i) => h('th', {}, bogstav(i))))),
       h('tbody', {},
         h('tr', { class: 'overskrifter' }, h('th', {}, '1'), t.kolonner.map((k) => h('td', {}, k))),
         t.raekker.map((r, i) => h('tr', {}, h('th', {}, String(i + 2)),
@@ -104,7 +106,7 @@ function excelIndhold(v) {
 }
 
 function wordIndhold(v) {
-  return h('div', { class: 'dokument' },
+  return h('div', { class: 'dokument', tabindex: '0', role: 'region', 'aria-label': 'Dokumentet' },
     h('div', { class: 'side' },
       h('p', { class: 'side-titel' }, v.overskrift || ''),
       (v.afsnit || []).map((p) =>
@@ -136,9 +138,11 @@ export function simulator(trin, ctx) {
   };
   saetStatus(trin.opgave || 'Find Copilot-knappen, og klik på den.');
 
-  // Værktøjslinje
-  const copilotKnap = h('button', { class: 'vk vk--copilot', type: 'button', onclick: aabn },
-    ikon('gnist'), h('span', {}, 'Copilot'));
+  // Værktøjslinje. I Word, Excel og PowerPoint sidder Copilot i hjørnet af dokumentet.
+  const copilotKnap = h('button', {
+    class: app.hjoerne ? 'vk vk--copilot cp-hjoerne' : 'vk vk--copilot', type: 'button', onclick: aabn,
+    'aria-label': app.hjoerne ? 'Copilot' : null,
+  }, ikon('gnist'), app.hjoerne ? null : h('span', {}, 'Copilot'));
   const knapper = app.knapper.map((navn) =>
     navn === 'Copilot'
       ? copilotKnap
@@ -148,15 +152,16 @@ export function simulator(trin, ctx) {
     if (aaben) return;
     forkerte += 1;
     if (forkerte === 1) {
-      saetStatus(trin.hint || `«${navn}» er ikke Copilot. Kig efter knappen med ✦.`, 'hint');
+      saetStatus(trin.hint || `«${navn}» er ikke Copilot. Kig efter ✦${app.hjoerne ? ' nede i hjørnet af dokumentet' : ''}.`, 'hint');
     } else {
       saetStatus('Den knap, der lyser nu, er Copilot. Prøv den.', 'hint');
       copilotKnap.classList.add('puls');
+      copilotKnap.scrollIntoView({ block: 'nearest' });
     }
   }
 
   // Copilot-panelet
-  const chat = h('div', { class: 'cp-chat' },
+  const chat = h('div', { class: 'cp-chat', tabindex: '0', role: 'region', 'aria-label': 'Samtale med Copilot' },
     h('p', { class: 'cp-hej' }, trin.hilsen || 'Hej! Hvad kan jeg hjælpe dig med?'));
   const input = h('input', {
     class: 'cp-input', type: 'text', placeholder: 'Skriv til Copilot…', 'aria-label': 'Skriv til Copilot', autocomplete: 'off',
@@ -177,8 +182,8 @@ export function simulator(trin, ctx) {
 
   const panel = h('section', { class: 'cp-panel', 'aria-label': 'Copilot', hidden: true },
     h('header', { class: 'cp-hoved' }, ikon('gnist'), 'Copilot',
-      trin.arbejde ? h('span', { class: 'cp-skift', title: 'Arbejde er valgt: Copilot leder i dine egne mails, møder og filer' },
-        h('span', { class: 'aktiv' }, 'Arbejde'), h('span', {}, 'Web')) : null),
+      trin.arbejde ? h('span', { class: 'cp-workiq', title: 'Work IQ er slået til: Copilot leder i dine egne mails, møder og filer' },
+        'Work IQ', h('i', { 'aria-hidden': 'true' }), h('span', { class: 'sr' }, 'slået til')) : null),
     chat, forslag, formular);
 
   function aabn() {
@@ -211,8 +216,10 @@ export function simulator(trin, ctx) {
     const match = prompts.find((p) => p.tekst.toLowerCase() === tekst.toLowerCase());
     const svar = match ? match.svar : (trin.fritekstSvar || prompts[0]?.svar || '');
     if (!match) {
+      const mangler = naesteTip(tjekPrompt(tekst));
       chat.append(h('p', { class: 'cp-note' },
-        'Her ser du et eksempel. I det rigtige program svarer Copilot på præcis det, du skriver.'));
+        'Her ser du et eksempel. I det rigtige program svarer Copilot på præcis det, du skriver.',
+        mangler ? ` Tip: ${mangler.tip}` : ''));
     }
     saetStatus('Copilot arbejder…');
     const boble = await skrivFrem(chat, svar, { rul: chat });
@@ -246,7 +253,14 @@ export function simulator(trin, ctx) {
       h('span', { class: 'vindue-etiket' }, app.etiket),
       h('span', { class: 'vindue-titel' }, v.titel || '')),
     h('div', { class: 'vindue-vaerktoej', role: 'toolbar', 'aria-label': 'Værktøjslinje' }, knapper),
-    h('div', { class: 'vindue-krop' }, indhold, panel));
+    h('div', { class: 'vindue-krop' },
+      app.hjoerne ? h('div', { class: 'vindue-flade' }, indhold, copilotKnap) : indhold,
+      panel));
 
-  return h('div', { class: 'sim' }, status, vindue);
+  // Har brugeren kun Copilot Chat, og har forløbet en anden vej for dem, så sig det
+  const andenVej = copilotValg() === 'chat' && (ctx.forloeb.trin || []).some((t) => t.type === 'goer-det' && t.chat);
+  return h('div', { class: 'sim' },
+    andenVej ? h('p', { class: 'sim-note' },
+      `Øvelsen viser ${app.etiket === 'Regneark' ? 'et regneark' : 'et dokument'} med licens. Med Copilot Chat vedhæfter du filen i chatten i stedet.`) : null,
+    status, vindue);
 }

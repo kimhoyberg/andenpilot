@@ -102,18 +102,19 @@
         "Mødechatten"
       ],
       "rigtigt": 1,
-      "forklaring": "Copilot læser udskriften af mødet. Slå transskription til, når mødet starter – eller bed mødelederen om det."
+      "forklaring": "Copilot læser udskriften bagefter. Uden transskription kan den kun hjælpe, mens mødet er i gang."
     },
     {
       "type": "goer-det",
       "titel": "Prøv det i dit næste møde",
       "tekst": "Find et Teams-møde i din kalender i denne uge.",
       "trin": [
-        "Når mødet starter: klik på **Mere** (…) og slå **transskription** til – eller bed mødelederen om det.",
-        "Klik på **Copilot** øverst i mødet. Efter mødet finder du Copilot i mødets chat.",
+        "Når mødet starter: vælg **Mere** (…), og slå **transskription** til – eller bed mødelederen om det.",
+        "Efter mødet: åbn mødets chat, vælg **Opsummering**, og klik på **Copilot**.",
         "Sæt prompten ind, og læs svaret igennem, før du sender det videre."
       ],
-      "prompt": "Lav et kort referat i punktform. Tag beslutninger med, hvem der gør hvad, og hvad vi mangler at beslutte."
+      "prompt": "Lav et kort referat i punktform. Tag beslutninger med, hvem der gør hvad, og hvad vi mangler at beslutte.",
+      "opgave": "beder jeg Copilot om et referat af mødet"
     },
     {
       "type": "tid",
@@ -123,5 +124,28 @@
       "gangePrMaaned": 4,
       "hvad": "at skrive et referat"
     }
-  ]
+  ],
+  "genopfrisk": [
+    {
+      "spoergsmaal": "Hvornår slår du transskription til?",
+      "svar": [
+        "Når mødet starter",
+        "Dagen efter mødet",
+        "Det er ikke nødvendigt"
+      ],
+      "rigtigt": 0,
+      "forklaring": "Slå den til fra start, så hele mødet kommer med."
+    },
+    {
+      "spoergsmaal": "Hvad skal du gøre, før du sender referatet videre?",
+      "svar": [
+        "Ingenting",
+        "Læse det igennem og tjekke navne og aftaler",
+        "Gøre det længere"
+      ],
+      "rigtigt": 1,
+      "forklaring": "Copilot kan høre forkert. Tjek især hvem der har lovet hvad."
+    }
+  ],
+  "kraever": "licens"
 }

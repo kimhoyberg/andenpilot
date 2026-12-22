@@ -1,0 +1,100 @@
+{
+  "prompts": [
+    {
+      "program": "Outlook",
+      "titel": "Gør min mail venligere",
+      "tekst": "Gør denne mail venligere og kortere, men behold indholdet: [indsæt mail]"
+    },
+    {
+      "program": "Outlook",
+      "titel": "Sig pænt nej",
+      "tekst": "Skriv et venligt nej til [hvem] om [hvad]. Foreslå en anden mulighed. Højst fem linjer."
+    },
+    {
+      "program": "Outlook",
+      "titel": "Rykkerbesked",
+      "tekst": "Skriv en høflig påmindelse til [hvem] om [hvad], som jeg mangler svar på. Kort og uden at lyde utilfreds."
+    },
+    {
+      "program": "Outlook",
+      "titel": "Hvad venter på mig?",
+      "tekst": "Hvilke mails fra den seneste uge venter på svar fra mig? Giv mig dem i en kort liste.",
+      "kraever": "licens"
+    },
+    {
+      "program": "Teams",
+      "titel": "Hvad blev besluttet?",
+      "tekst": "Hvad blev der besluttet på mødet, og hvem gør hvad? Svar i punktform.",
+      "kraever": "licens"
+    },
+    {
+      "program": "Teams",
+      "titel": "Kom ind midt i mødet",
+      "tekst": "Hvad har jeg misset indtil nu i mødet? Giv mig tre korte punkter.",
+      "kraever": "licens"
+    },
+    {
+      "program": "Teams",
+      "titel": "Opsummer en chat",
+      "tekst": "Opsummer chatten fra i dag. Hvad skal jeg reagere på?",
+      "kraever": "licens"
+    },
+    {
+      "program": "Word",
+      "titel": "Enklere sprog",
+      "tekst": "Skriv denne tekst om i et enkelt og venligt sprog uden fagudtryk."
+    },
+    {
+      "program": "Word",
+      "titel": "Kortere tekst",
+      "tekst": "Gør teksten halvt så lang, og behold de vigtigste pointer."
+    },
+    {
+      "program": "Word",
+      "titel": "Ret og tjek",
+      "tekst": "Ret stavefejl og uklare sætninger, og vis mig, hvad du har ændret."
+    },
+    {
+      "program": "Word",
+      "titel": "Dagsorden",
+      "tekst": "Lav en dagsorden til et møde på 30 minutter om [emne] med tidsplan."
+    },
+    {
+      "program": "Excel",
+      "titel": "Forklar tallene",
+      "tekst": "Forklar de tre vigtigste ting i tallene, som om jeg ikke er god til regneark."
+    },
+    {
+      "program": "Excel",
+      "titel": "Lav en formel",
+      "tekst": "Lav en formel, der lægger [kolonne] sammen for hver måned, og forklar den i et enkelt sprog."
+    },
+    {
+      "program": "PowerPoint",
+      "titel": "Færre ord på slidet",
+      "tekst": "Gør teksten på dette slide kortere, så der højst er tre punkter.",
+      "kraever": "licens"
+    },
+    {
+      "program": "PowerPoint",
+      "titel": "Stikord til talen",
+      "tekst": "Skriv korte talernoter til hvert slide i et roligt og enkelt sprog.",
+      "kraever": "licens"
+    },
+    {
+      "program": "Copilot Chat",
+      "titel": "Idéer til et arrangement",
+      "tekst": "Giv mig fem idéer til et billigt teamarrangement for [antal] personer. Kort beskrevet."
+    },
+    {
+      "program": "Copilot Chat",
+      "titel": "Forklar det for mig",
+      "tekst": "Forklar [emne] i et enkelt sprog, som om jeg er ny på området. Højst otte linjer."
+    },
+    {
+      "program": "Copilot Chat",
+      "titel": "Forbered en svær samtale",
+      "tekst": "Jeg skal tale med [hvem] om [hvad]. Foreslå tre rolige åbninger og tre spørgsmål, jeg kan stille."
+    }
+  ]
+}

@@ -12,7 +12,7 @@
       "titel": "Se det i PowerPoint",
       "tekst": "Se, hvordan man laver en præsentation ud fra en fil i PowerPoint.",
       "fil": "media/dokument-til-praesentation.mp4",
-      "beskrivelse": "PowerPoint: Lav en ny præsentation, klik på Copilot, og vælg at oprette en præsentation ud fra en fil. Vælg et Word-dokument, og vis de slides, der bliver lavet. 15–20 sekunder, uden lyd."
+      "beskrivelse": "PowerPoint: Lav en ny præsentation, klik på Copilot-knappen i hjørnet, og bed om en præsentation ud fra et Word-dokument. Vis de slides, der bliver lavet. 15–20 sekunder, uden lyd."
     },
     {
       "type": "simulator",
@@ -113,9 +113,11 @@
       "trin": [
         "Sørg for, at dokumentet er gemt i OneDrive eller SharePoint.",
         "Åbn PowerPoint, og lav en ny præsentation.",
-        "Klik på **Copilot**, og sæt prompten ind. Skriv **/** og vælg dit dokument i stedet for [dokument]."
+        "Klik på **Copilot**-knappen i hjørnet (eller **Alt + C**), og sæt prompten ind.",
+        "Skriv **/** i stedet for [dokument], og vælg din fil."
       ],
-      "prompt": "Lav en præsentation ud fra [dokument]. Brug højst 5 slides og korte punkter."
+      "prompt": "Lav en præsentation ud fra [dokument]. Brug højst 5 slides og korte punkter.",
+      "opgave": "laver jeg et første udkast til min næste præsentation"
     },
     {
       "type": "tid",
@@ -125,5 +127,28 @@
       "gangePrMaaned": 1,
       "hvad": "at lave en præsentation"
     }
-  ]
+  ],
+  "genopfrisk": [
+    {
+      "spoergsmaal": "Hvor skal dokumentet typisk ligge, for at Copilot kan bruge det?",
+      "svar": [
+        "I OneDrive eller SharePoint",
+        "På et papir",
+        "På et USB-stik i skuffen"
+      ],
+      "rigtigt": 0,
+      "forklaring": "Gem filen i OneDrive eller SharePoint, så kan du vælge den."
+    },
+    {
+      "spoergsmaal": "Hvad giver Copilot dig i en præsentation?",
+      "svar": [
+        "Et færdigt foredrag",
+        "Et første udkast, du retter til",
+        "Kun billeder"
+      ],
+      "rigtigt": 1,
+      "forklaring": "Du ved bedst, hvad dit publikum skal have med."
+    }
+  ],
+  "kraever": "licens"
 }

@@ -9,9 +9,12 @@ export function quiz(trin, ctx) {
   const forklaring = h('p', { class: 'forklaring', hidden: true }, formateret(trin.forklaring || ''));
   let besvaret = false;
 
-  const knapper = (trin.svar || []).map((tekst, i) =>
+  // Bland svarene, så man ikke husker "det var nummer to"
+  const raekkefoelge = (trin.svar || []).map((_, i) => i).sort(() => Math.random() - 0.5);
+
+  const knapper = raekkefoelge.map((i) =>
     h('button', { class: 'quiz-svar', type: 'button', onclick: () => svar(i) },
-      h('span', { class: 'quiz-markering', 'aria-hidden': 'true' }), h('span', {}, tekst)));
+      h('span', { class: 'quiz-markering', 'aria-hidden': 'true' }), h('span', {}, trin.svar[i])));
 
   function svar(i) {
     if (besvaret) return;
@@ -19,13 +22,14 @@ export function quiz(trin, ctx) {
     const rigtig = i === trin.rigtigt;
     knapper.forEach((k, j) => {
       k.disabled = true;
-      if (j === trin.rigtigt) { k.classList.add('rigtig'); k.querySelector('.quiz-markering').append(ikon('flueben')); }
-      else if (j === i) k.classList.add('forkert');
+      const nr = raekkefoelge[j];
+      if (nr === trin.rigtigt) { k.classList.add('rigtig'); k.querySelector('.quiz-markering').append(ikon('flueben')); }
+      else if (nr === i) k.classList.add('forkert');
     });
     feedback.dataset.type = rigtig ? 'godt' : 'hint';
     feedback.textContent = rigtig ? 'Rigtigt!' : 'Ikke helt. Det rigtige svar er markeret.';
     forklaring.hidden = false;
-    ctx.klar();
+    ctx.klar(rigtig);
   }
 
   return h('div', { class: 'quiz' },

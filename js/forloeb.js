@@ -11,6 +11,9 @@ import { tid } from './komponenter/tid.js';
 import { byg } from './komponenter/byg.js';
 import { skyder } from './komponenter/skyder.js';
 import { fejl } from './komponenter/fejl.js';
+import { skriv } from './komponenter/skriv.js';
+import { sorter } from './komponenter/sorter.js';
+import { slut } from './komponenter/tid.js';
 
 // Det, man skal i forløbet, vist på startskærmen (én linje pr. trin-type)
 const INTRO_PUNKT = {
@@ -20,6 +23,8 @@ const INTRO_PUNKT = {
   byg: 'Byg en god prompt',
   skyder: 'Se forskellen før og efter',
   fejl: 'Find fejlene i et svar',
+  skriv: 'Skriv din egen prompt',
+  sorter: 'Sortér: god idé eller ej?',
   quiz: 'Svar på ét spørgsmål',
   'goer-det': 'Prøv det i dit eget arbejde',
 };
@@ -69,9 +74,12 @@ export const KOMPONENTER = {
   byg: { vis: byg, etiket: 'Prøv det' },
   skyder: { vis: skyder, etiket: 'Prøv det' },
   fejl: { vis: fejl, etiket: 'Prøv det' },
+  skriv: { vis: skriv, etiket: 'Prøv det' },
+  sorter: { vis: sorter, etiket: 'Prøv det' },
   quiz: { vis: quiz, etiket: 'Tjek dig selv' },
   'goer-det': { vis: goerDet, etiket: 'Gør det nu', klarFraStart: true },
   tid: { vis: tid, etiket: 'Tid sparet', klarFraStart: true },
+  slut: { vis: slut, etiket: 'Klaret', klarFraStart: true },
 };
 
 export function visForloeb(rod, forloeb, { samletMinutter, naesteForloeb = () => null }) {
@@ -118,7 +126,7 @@ export function visForloeb(rod, forloeb, { samletMinutter, naesteForloeb = () =>
     const ctx = { forloeb, klar: () => saetKlar(true), samletMinutter, naesteForloeb };
 
     const erIntro = trin.type === 'intro';
-    const overskrift = h(erIntro ? 'h1' : 'h2', { class: 'scene-titel', tabindex: '-1' },
+    const overskrift = h('h1', { class: 'scene-titel', tabindex: '-1' },
       trin.titel || (erIntro ? forloeb.titel : trin.type === 'quiz' ? trin.spoergsmaal : ''));
 
     scene.replaceChildren(...[

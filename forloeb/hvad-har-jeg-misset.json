@@ -92,19 +92,15 @@
       "faerdig": "Flot! Fem mails på et øjeblik. Prøv gerne de andre forslag også."
     },
     {
-      "type": "valg",
-      "titel": "Hvilken prompt giver det bedste overblik?",
-      "tekst": "Vælg den, du tror virker bedst. Så ser du begge svar.",
-      "a": {
-        "prompt": "Hvad har jeg misset?",
-        "svar": "Der har været flere mails om flytningen til 2. sal. Kollegerne har stillet spørgsmål om skærme og arkivskabe, og Mette har svaret."
-      },
-      "b": {
-        "prompt": "Opsummer tråden om flytningen, og fortæl mig, hvad jeg selv skal gøre og hvornår.",
-        "svar": "**Flytningen**\n- I flytter til 2. sal i uge 12. IT tager computere og skærme torsdag.\n\n**Det skal du gøre**\n- Pak papirer og personlige ting i kasser senest torsdag kl. 12.\n- Tøm arkivskabet for fortrolige papirer før fredag."
-      },
-      "bedst": "b",
-      "forklaring": "Når du beder om **det, du selv skal gøre**, får du en huskeliste i stedet for et resumé. Det er den, du har brug for efter ferien."
+      "type": "skriv",
+      "titel": "Skriv din egen prompt",
+      "tekst": "Nu er det din tur. Skriv, hvad du vil have Copilot til at gøre med flytte-mailene.",
+      "situation": "Du skal have overblik over mails om flytningen til 2. sal, og du vil vide, **hvad du selv skal gøre**.",
+      "eksempel": "Opsummer tråden om flytningen, og fortæl mig i korte punkter, hvad jeg skal gøre og hvornår. Skriv i et enkelt sprog.",
+      "svar": {
+        "tyndt": "Der har været flere mails om flytningen til 2. sal. Der er stillet spørgsmål om skærme og arkivskabe.",
+        "godt": "**Det skal du gøre**\n- Pak papirer og personlige ting i kasser senest torsdag kl. 12.\n- Tøm arkivskabet for fortrolige papirer før fredag.\n\nIT klarer computer og skærm."
+      }
     },
     {
       "type": "quiz",
@@ -126,7 +122,8 @@
         "Klik på **Opsummer** eller **Copilot** øverst i mailen.",
         "Vil du have en huskeliste, så sæt prompten ind i Copilot."
       ],
-      "prompt": "Opsummer tråden, og fortæl mig, hvad jeg selv skal gøre og hvornår."
+      "prompt": "Opsummer tråden, og fortæl mig, hvad jeg selv skal gøre og hvornår.",
+      "opgave": "opsummerer jeg den længste tråd i min indbakke"
     },
     {
       "type": "tid",
@@ -135,6 +132,28 @@
       "medCopilot": 3,
       "gangePrMaaned": 6,
       "hvad": "at læse en lang mailtråd"
+    }
+  ],
+  "genopfrisk": [
+    {
+      "spoergsmaal": "Hvad får du mest ud af at bede om efter ferie?",
+      "svar": [
+        "Det, du selv skal gøre, og hvornår",
+        "Alle mails ord for ord",
+        "Kun emnelinjerne"
+      ],
+      "rigtigt": 0,
+      "forklaring": "Så får du en huskeliste i stedet for et resumé."
+    },
+    {
+      "spoergsmaal": "Hvor finder du knappen til at opsummere en mailtråd?",
+      "svar": [
+        "Øverst i mailtråden",
+        "I kalenderen",
+        "I indstillingerne"
+      ],
+      "rigtigt": 0,
+      "forklaring": "Kig efter Opsummer eller Copilot-ikonet øverst i tråden."
     }
   ]
 }

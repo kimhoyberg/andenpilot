@@ -12,7 +12,7 @@
       "titel": "Se det i Word",
       "tekst": "Se, hvordan man får en opsummering af et dokument i Word.",
       "fil": "media/langt-dokument.mp4",
-      "beskrivelse": "Word: Åbn et langt dokument, klik på Copilot på fanen Hjem, og bed om en opsummering. Vis svaret, og klik på en af henvisningerne, så Word hopper til det rigtige sted. 15–20 sekunder, uden lyd."
+      "beskrivelse": "Word: Åbn et langt dokument, klik på Copilot-knappen i hjørnet, og bed om en opsummering. Vis svaret, og klik på en af henvisningerne. 15–20 sekunder, uden lyd."
     },
     {
       "type": "simulator",
@@ -83,11 +83,20 @@
       "tekst": "Find et langt dokument, du skal læse – fx en rapport, et referat eller nye retningslinjer.",
       "trin": [
         "Åbn dokumentet i Word.",
-        "Klik på **Copilot** på fanen **Hjem**.",
+        "Klik på **Copilot**-knappen i hjørnet af dokumentet (eller tryk **Alt + C**).",
         "Sæt prompten ind, og læs opsummeringen.",
         "Stil gerne et spørgsmål bagefter, fx »Hvad betyder det for mig?«"
       ],
-      "prompt": "Opsummer dokumentet i fem punkter. Fortæl mig derefter, hvad jeg skal gøre, og hvornår."
+      "prompt": "Opsummer dokumentet i fem punkter. Fortæl mig derefter, hvad jeg skal gøre, og hvornår.",
+      "chat": {
+        "trin": [
+          "Åbn **Copilot Chat** (i Teams eller på microsoft365.com).",
+          "Vedhæft dokumentet med klipsen eller **+**.",
+          "Sæt prompten ind, og læs svaret."
+        ],
+        "prompt": "Opsummer dokumentet i fem punkter. Fortæl mig derefter, hvad jeg skal gøre, og hvornår."
+      },
+      "opgave": "får jeg Copilot til at opsummere det dokument, jeg skal læse"
     },
     {
       "type": "tid",
@@ -96,6 +105,28 @@
       "medCopilot": 15,
       "gangePrMaaned": 2,
       "hvad": "at læse et langt dokument"
+    }
+  ],
+  "genopfrisk": [
+    {
+      "spoergsmaal": "Hvad er et godt opfølgende spørgsmål efter en opsummering?",
+      "svar": [
+        "Hvad betyder det for mig, og hvornår?",
+        "Hvor mange sider er der?",
+        "Hvilken skrifttype er det?"
+      ],
+      "rigtigt": 0,
+      "forklaring": "Spørg om det, du skal handle på."
+    },
+    {
+      "spoergsmaal": "Hvad gør du, hvis et tal i opsummeringen er vigtigt?",
+      "svar": [
+        "Stoler på det",
+        "Finder det i selve dokumentet",
+        "Spørger Copilot en gang til"
+      ],
+      "rigtigt": 1,
+      "forklaring": "Dokumentet er facit, ikke opsummeringen."
     }
   ]
 }

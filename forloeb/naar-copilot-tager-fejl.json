@@ -69,7 +69,8 @@
         "Tjek **datoer, beløb, navne og løfter** mod kilden. Klik på henvisningerne.",
         "Er du i tvivl, så bed Copilot vise, hvor den har det fra."
       ],
-      "prompt": "Vis mig præcis, hvor i kilden du har det fra."
+      "prompt": "Vis mig præcis, hvor i kilden du har det fra.",
+      "opgave": "tjekker jeg datoer, beløb og navne, før jeg sender noget videre"
     },
     {
       "type": "tid",
@@ -82,6 +83,28 @@
       "medCopilot": 2,
       "gangePrMaaned": 1,
       "hvad": "at fange en fejl"
+    }
+  ],
+  "genopfrisk": [
+    {
+      "spoergsmaal": "Hvad skal du især tjekke i et svar?",
+      "svar": [
+        "Datoer, beløb, navne og løfter",
+        "Punktummer",
+        "Længden"
+      ],
+      "rigtigt": 0,
+      "forklaring": "Fejl i fakta er dem, der giver problemer."
+    },
+    {
+      "spoergsmaal": "Kan Copilot skrive noget, der lyder rigtigt, men er forkert?",
+      "svar": [
+        "Ja",
+        "Nej, aldrig",
+        "Kun på engelsk"
+      ],
+      "rigtigt": 0,
+      "forklaring": "Derfor læser du altid igennem, før du sender noget videre."
     }
   ]
 }
