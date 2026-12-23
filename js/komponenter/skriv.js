@@ -26,7 +26,7 @@ export function skriv(trin, ctx) {
   const sendKnap = h('button', { class: 'knap knap--ai', type: 'button', disabled: true, onclick: send },
     ikon('send'), 'Send til Copilot');
   const eksempelKnap = h('button', {
-    class: 'link-knap', type: 'button',
+    class: 'knap knap--sekundaer', type: 'button',
     onclick: () => { felt.value = trin.eksempel || ''; opdater(); felt.focus(); },
   }, 'Vis et eksempel');
   const svarPlads = h('div', { class: 'skriv-svar' });

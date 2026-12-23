@@ -41,8 +41,8 @@ function raekke(f, { startHer = false, maerk = false } = {}) {
           startHer ? h('span', { class: 'start-her' }, 'Start her') : null),
         h('span', { class: 'raekke-meta' },
           klaret
-            ? (minutterFor(f.id) ? `Klaret · sparer ${formaterTid(minutterFor(f.id))} om måneden` : 'Klaret')
-            : `ca. ${f.varighed || 5} min${f.program ? ' · ' + f.program : ''}${maerk ? ' · Kræver licens' : ''}`)),
+            ? (minutterFor(f.id) ? `Klaret · ${formaterTid(minutterFor(f.id))} om måneden` : 'Klaret')
+            : `${f.varighed || 5} min${f.program ? ' · ' + f.program : ''}${maerk ? ' · Kræver licens' : ''}`)),
       klaret ? h('span', { class: 'sr' }, '(klaret)') : null,
       ikon('pil', 'ikon raekke-pil')));
 }
@@ -61,11 +61,11 @@ function udfordringBlok(udfordringer, vis) {
     h('p', {}, u.tekst),
     promptTekst,
     h('div', { class: 'udfordring-knapper' },
-      kopiKnap(() => u.prompt, { navn: 'Kopiér prompten', klasse: 'knap knap--ai', vis: promptTekst }),
+      kopiKnap(() => u.prompt, { navn: 'Kopiér prompten', vis: promptTekst }),
       proevet
         ? h('p', { class: 'udfordring-klaret' }, ikon('flueben'), 'Prøvet i denne uge')
-        : h('button', { class: 'knap knap--stille-kant', type: 'button', id: 'proevet', onclick: () => { markerProevet(uge); vis(); } }, 'Jeg har prøvet den'),
-      u.forloeb ? h('a', { class: 'udfordring-link', href: `#${u.forloeb}` }, 'Øv dig først') : null),
+        : h('button', { class: 'knap knap--sekundaer', type: 'button', id: 'proevet', onclick: () => { markerProevet(uge); vis(); } }, 'Jeg har prøvet den'),
+      u.forloeb ? h('a', { class: 'knap knap--sekundaer', href: `#${u.forloeb}` }, 'Øv dig først') : null),
     antal > 1 ? h('p', { class: 'udfordring-antal' }, `Du har prøvet ${antal} udfordringer i alt.`) : null);
 }
 
@@ -74,10 +74,10 @@ function startForfra(vis) {
   const boks = h('div', { class: 'forfra' });
   const spoerg = () => boks.replaceChildren(
     h('span', {}, 'Nulstil dit fremskridt?'),
-    h('button', { class: 'link-knap', type: 'button', onclick: () => { nulstil(); vis(); } }, 'Ja, start forfra'),
-    h('button', { class: 'link-knap', type: 'button', onclick: tilbage }, 'Nej'));
+    h('button', { class: 'knap knap--sekundaer', type: 'button', onclick: () => { nulstil(); vis(); } }, 'Ja, start forfra'),
+    h('button', { class: 'knap knap--sekundaer', type: 'button', onclick: tilbage }, 'Nej'));
   const tilbage = () => boks.replaceChildren(
-    h('button', { class: 'link-knap', type: 'button', onclick: spoerg }, 'Start forfra'));
+    h('button', { class: 'knap knap--sekundaer', type: 'button', onclick: spoerg }, 'Start forfra'));
   tilbage();
   return boks;
 }

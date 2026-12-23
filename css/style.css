@@ -27,6 +27,8 @@
   --skygge: 0 1px 2px rgba(20, 20, 20, .05), 0 10px 30px rgba(20, 20, 20, .07);
   --r: 16px;
   --r-lille: 10px;
+  --knap: 48px;
+  --valg: 44px;
   --skrift: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   color-scheme: light;
 }
@@ -76,27 +78,38 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 
 .indlaeser { color: var(--daempet); padding: 40px 0; text-align: center; }
 
-/* ---------- Knapper ---------- */
+/* ---------- Knapper ----------
+   To højder: --knap til handlinger og --valg til det, man vælger imellem.
+   Tre udtryk: grøn (gør noget), hvid med kant (andet valg), lilla (send til Copilot). */
 
 .knap {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  min-height: 48px; padding: 0 22px;
-  border: 0; border-radius: 999px;
-  font-weight: 600; cursor: pointer;
-  transition: background-color .2s, opacity .2s, transform .1s;
+  min-height: var(--knap); padding: 0 20px;
+  border: 1.5px solid transparent; border-radius: 999px;
+  font-size: 16px; font-weight: 600; line-height: 1.25; text-align: center; text-decoration: none;
+  cursor: pointer;
+  transition: background-color .2s, border-color .2s, transform .1s;
 }
 .knap:active { transform: scale(.98); }
 .knap--primaer { background: var(--accent); color: var(--accent-tekst); }
-.knap--primaer:disabled { opacity: .35; cursor: default; transform: none; }
-.knap--primaer.kopieret { background: var(--godt); }
-.knap--stille { background: transparent; color: var(--daempet); padding: 0 12px; }
-.knap--stille:hover { color: var(--blaek); }
+.knap--sekundaer { background: var(--flade); border-color: var(--linje); color: var(--blaek); }
+.knap--sekundaer:hover { border-color: var(--accent); }
+.knap--ai { background: var(--ai); color: #FFFFFF; }
+.knap:disabled { cursor: default; transform: none; background: var(--flade-2); border-color: transparent; color: var(--daempet); }
+.knap:disabled .ikon { display: none; }
+.knap.kopieret { background: var(--godt); border-color: var(--godt); color: #FFFFFF; }
 .knap .ikon { font-size: 18px; }
 
-.link-knap {
-  background: none; border: 0; padding: 8px 0; cursor: pointer;
-  color: var(--daempet); text-decoration: underline; text-underline-offset: 3px;
+/* Valg: forslag, filtre, tidspunkter og antal gange */
+.chip, .gange-knap {
+  min-height: var(--valg); padding: 0 14px;
+  border: 1.5px solid var(--linje); border-radius: 999px;
+  background: var(--flade); color: var(--blaek);
+  font-size: 15px; font-weight: 600; line-height: 1.25; cursor: pointer; font-variant-numeric: tabular-nums;
 }
+.chip:hover:not(:disabled), .gange-knap:hover { border-color: var(--accent); }
+.chip:disabled { opacity: .5; cursor: default; }
+.chip[aria-pressed="true"], .gange-knap[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--accent-tekst); }
 
 /* ---------- Forside ---------- */
 
@@ -115,14 +128,14 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
   gap: 14px 24px; padding-top: 4px;
 }
 .faner {
-  display: grid; grid-auto-flow: column; grid-auto-columns: auto;
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(max-content, 1fr);
   padding: 4px; border-radius: 99px; background: var(--flade-2);
   flex: 1 1 100%; max-width: 100%;
 }
 @media (min-width: 560px) { .faner { flex: 0 1 auto; } }
 .fane {
   display: grid; place-items: center;
-  min-height: 42px; padding: 0 14px; border-radius: 99px;
+  min-height: var(--valg); padding: 0 8px; border-radius: 99px;
   color: var(--daempet); text-decoration: none; font-weight: 600; font-size: 15px;
   white-space: nowrap; transition: background-color .2s, color .2s;
 }
@@ -305,17 +318,13 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 
 .forloeb-bund {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
-  display: flex; align-items: center; gap: 12px;
+  display: flex; align-items: center; gap: 10px;
   padding: 12px max(20px, calc((100vw - 720px) / 2 + 20px)) calc(12px + env(safe-area-inset-bottom));
   background: color-mix(in srgb, var(--bg) 88%, transparent);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border-top: 1px solid var(--linje);
 }
-.forloeb-bund .knap--primaer { margin-left: auto; }
-.naeste-tip { margin-left: auto; font-size: 14px; color: var(--daempet); text-align: right; }
-.naeste-tip:empty { display: none; }
-.naeste-tip:not(:empty) + .knap--primaer { margin-left: 0; }
 .knap.vink { animation: vink 1.6s ease 2; }
 @keyframes vink { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent); } 50% { box-shadow: 0 0 0 8px transparent; } }
 
@@ -368,7 +377,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 /* ---------- Klik-simulator ---------- */
 
 .sim { display: grid; gap: 12px; }
-.sim-note { padding: 10px 14px; border-radius: 12px; background: var(--hint-blid); font-size: 15px; }
+.sim-note { padding: 10px 14px; border-radius: var(--r); background: var(--hint-blid); font-size: 15px; }
 
 .sim-status {
   font-weight: 600; min-height: 1.55em;
@@ -601,15 +610,6 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 .cp-note { font-size: 13px; color: var(--daempet); }
 
 .cp-forslag { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px 14px; }
-.chip {
-  border: 1px solid color-mix(in srgb, var(--ai) 35%, var(--linje));
-  background: var(--flade); color: var(--ai);
-  border-radius: 99px; padding: 7px 14px; font-size: 14px; cursor: pointer;
-  text-align: left; line-height: 1.3; min-height: 36px;
-}
-.chip:hover:not(:disabled) { background: var(--ai-blid); }
-.chip:disabled { opacity: .5; cursor: default; }
-
 .cp-formular { display: flex; gap: 8px; padding: 8px 12px 12px; border-top: 1px solid var(--linje); }
 .cp-input {
   flex: 1; min-width: 0; min-height: 44px;
@@ -711,7 +711,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 @media (min-width: 640px) { .bakke { grid-template-columns: 1fr 1fr; } }
 .brik {
   display: grid; gap: 4px; text-align: left;
-  padding: 12px 14px; border-radius: 12px;
+  padding: 12px 14px; border-radius: var(--r);
   border: 0; border-left: 5px solid var(--k); background: var(--flade);
   box-shadow: var(--skygge);
   cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
@@ -730,8 +730,6 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
   box-shadow: 0 16px 40px rgba(20, 20, 20, .2);
 }
 
-.knap--ai { background: var(--ai); color: #FFFFFF; justify-self: start; }
-.knap--ai:disabled { opacity: .5; }
 .byg-svar:empty { display: none; }
 
 /* ---------- Før/efter-skyder ---------- */
@@ -885,15 +883,10 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 .vaelger-spm { font-weight: 600; }
 .vaelger-knapper { display: grid; grid-template-columns: 1.2fr 1.1fr 1fr; gap: 4px; padding: 4px; border-radius: 99px; background: var(--flade-2); max-width: 420px; }
 .vaelg-knap {
-  min-height: 40px; padding: 0 8px; border: 0; border-radius: 99px; cursor: pointer;
+  min-height: var(--valg); padding: 0 8px; border: 0; border-radius: 99px; cursor: pointer;
   background: transparent; color: var(--daempet); font-weight: 600; font-size: 15px; white-space: nowrap;
 }
 .vaelg-knap[aria-pressed="true"] { background: var(--flade); color: var(--blaek); box-shadow: 0 1px 3px rgba(20, 20, 20, .12); }
-.gange-knap {
-  min-height: 44px; padding: 0 18px; border-radius: 99px; cursor: pointer;
-  border: 1.5px solid var(--linje); background: var(--flade); font-weight: 600; font-size: 15px;
-}
-.gange-knap[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--accent-tekst); }
 .vaelger-hjaelp { font-size: 14px; color: var(--daempet); }
 
 /* ---------- Kort og blokke på forsiden ---------- */
@@ -922,16 +915,10 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
   background: var(--flade); box-shadow: var(--skygge); display: grid; gap: 10px;
 }
 .udfordring h2 { font-size: 20px; line-height: 1.25; }
-.udfordring-prompt { padding: 12px 14px; border-radius: 12px; background: var(--ai-blid); }
+.udfordring-prompt { padding: 12px 14px; border-radius: var(--r); background: var(--ai-blid); }
 .udfordring-knapper { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
-.udfordring-klaret { display: inline-flex; align-items: center; gap: 8px; color: var(--godt); font-weight: 600; }
-.udfordring-link { font-size: 15px; }
+.udfordring-klaret { justify-content: center; min-height: var(--knap); display: inline-flex; align-items: center; gap: 8px; color: var(--godt); font-weight: 600; }
 .udfordring-antal { font-size: 14px; color: var(--daempet); }
-
-.knap--stille-kant { background: var(--flade); border: 1.5px solid var(--linje); }
-.knap--stille-kant:hover { border-color: var(--accent); }
-.knap--lille { min-height: 40px; padding: 0 16px; font-size: 15px; background: var(--accent); color: var(--accent-tekst); }
-.knap.kopieret { background: var(--godt); color: #FFFFFF; }
 
 /* ---------- Skriv selv ---------- */
 
@@ -986,8 +973,6 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 
 /* ---------- Gør det nu: plan ---------- */
 
-.chat-vej { border-top: 1px solid var(--linje); padding-top: 12px; }
-.chat-vej summary { cursor: pointer; font-weight: 600; min-height: 32px; }
 .chat-vej .skridt { margin-top: 12px; }
 .chat-vej-prompt { margin-top: 10px; font-style: italic; color: var(--daempet); }
 .ser-anderledes { font-size: 14px; color: var(--daempet); }
@@ -995,10 +980,8 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 .plan-titel { margin: 0; font-size: 20px; }
 .plan-tekst { color: var(--daempet); }
 .plan-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.chip[aria-pressed="true"] { background: var(--ai); border-color: var(--ai); color: #FFFFFF; }
-.chip[aria-pressed="true"]:hover { background: var(--ai); }
 .plan-egen { display: flex; flex-wrap: wrap; gap: 8px; }
-.plan-felt { min-height: 44px; padding: 0 12px; font: inherit; border: 1.5px solid var(--linje); border-radius: 10px; background: var(--flade); color: var(--blaek); }
+.plan-felt { min-height: var(--knap); padding: 0 12px; font: inherit; border: 1.5px solid var(--linje); border-radius: var(--r); background: var(--flade); color: var(--blaek); }
 .plan-saetning { font-size: 18px; }
 .plan > .knap { justify-self: start; }
 
@@ -1007,13 +990,11 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 .gange { display: grid; gap: 10px; }
 .gange p { font-weight: 600; }
 .gange-valg { display: flex; flex-wrap: wrap; gap: 8px; }
-.gange-knap { min-width: 52px; font-variant-numeric: tabular-nums; }
-
 /* ---------- Promptsamling ---------- */
 
 .soeg {
   width: 100%; min-height: 48px; padding: 0 18px; font: inherit; color: var(--blaek);
-  background: var(--flade); border: 1.5px solid var(--linje); border-radius: 99px;
+  background: var(--flade); border: 1.5px solid var(--linje); border-radius: var(--r);
 }
 .filtre { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 0 6px; }
 .prompt-liste, .mine-liste { list-style: none; margin: 0; padding: 0; }
@@ -1021,7 +1002,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 .prompt-kort-top { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
 .prompt-kort h2 { font-size: 17px; line-height: 1.35; }
 .prompt-kort-meta { font-size: 13px; color: var(--daempet); }
-.prompt-kort-tekst { padding: 12px 14px; border-radius: 12px; background: var(--ai-blid); overflow-wrap: anywhere; }
+.prompt-kort-tekst { padding: 12px 14px; border-radius: var(--r); background: var(--ai-blid); overflow-wrap: anywhere; }
 .prompt-kort-bund { display: flex; align-items: center; gap: 16px; }
 .stjerne { flex: none; width: 44px; height: 44px; border: 0; background: none; cursor: pointer; font-size: 22px; color: var(--daempet); border-radius: 50%; display: grid; place-items: center; }
 .stjerne[aria-pressed="true"] { color: var(--hint); }
@@ -1049,6 +1030,68 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 .info-gratis li { display: flex; gap: 10px; align-items: baseline; }
 .info-gratis .ikon { color: var(--godt); }
 .info-tjekket { font-size: 14px; color: var(--daempet); padding-top: 20px; }
+
+/* ---------- Ens kort, rækker og knapper ---------- */
+
+/* Kort, der fører et andet sted hen */
+.kort-link, .forside-info, .tid-naeste, .info-proev {
+  min-height: 64px; padding: 14px 18px; border-radius: var(--r); font-size: 16px; line-height: 1.35;
+}
+.kort-link strong, .tid-naeste strong, .forside-info { font-size: 16px; font-weight: 600; }
+
+/* Forløbene på forsiden */
+.forloeb-raekke { min-height: 80px; padding-block: 16px; }
+.raekke-titel { font-size: 17px; text-wrap: balance; }
+.raekke-meta { font-size: 14px; }
+
+/* "En vej uden licens" */
+.chat-vej summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  min-height: var(--knap); padding: 0 20px; list-style: none; cursor: pointer;
+  border: 1.5px solid var(--linje); border-radius: 999px; background: var(--flade); font-weight: 600; font-size: 16px;
+}
+.chat-vej summary::-webkit-details-marker { display: none; }
+.chat-vej summary::after { content: "+"; font-size: 22px; color: var(--daempet); }
+.chat-vej[open] summary::after { content: "–"; }
+.chat-vej .skridt { margin-top: 16px; }
+
+/* Valg i lige store felter */
+.filtre { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
+.filtre .chip { padding-inline: 6px; white-space: nowrap; }
+.plan-chips { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.gange-valg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; max-width: 420px; }
+.cp-forslag { display: grid; gap: 6px; }
+.cp-forslag .chip { color: var(--ai); border-color: color-mix(in srgb, var(--ai) 35%, var(--linje)); text-align: left; padding-block: 6px; }
+.vk { min-height: 40px; }
+
+/* Bunden: Tilbage fylder fast, Næste resten */
+.forloeb-bund .knap { flex: 1 1 0; }
+.forloeb-bund .knap--sekundaer { flex: 0 0 124px; }
+
+.prompt-kort-bund { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px; }
+
+@media (max-width: 559px) {
+  .goer-det .knap, .plan .knap, .skriv .knap, .byg .knap, .sorter .knap,
+  .udfordring .knap, .mine .knap, .info-videre .knap, .scene p > .knap { width: 100%; justify-self: stretch; }
+  .kopi-raekke, .skriv-knapper, .udfordring-knapper { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+}
+
+@media (min-width: 560px) {
+  .forloeb-bund .knap--primaer { flex: 0 0 220px; margin-left: auto; }
+  .byg > .knap { justify-self: start; }
+  .plan-chips { grid-template-columns: repeat(4, 1fr); }
+  .prompt-kort-bund { grid-auto-columns: 180px; justify-content: start; }
+}
+
+/* Meget smalle telefoner */
+@media (max-width: 359px) {
+  .fane, .vaelg-knap { font-size: 13.5px; padding-inline: 4px; }
+  .forloeb-bund .knap { padding-inline: 10px; }
+  .forloeb-bund .knap--sekundaer { flex-basis: 104px; }
+}
+
+/* Plads til forslag i mødevinduet på mobil */
+@media (max-width: 759px) { .vindue.panel-aaben .vindue-krop { min-height: 480px; } }
 
 /* ---------- Mindre bevægelse ---------- */
 

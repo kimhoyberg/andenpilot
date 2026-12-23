@@ -19,7 +19,7 @@ export function sorter(trin, ctx) {
   const nejKnap = h('button', { class: 'sorter-knap sorter-knap--nej', type: 'button', onclick: () => svar(false) },
     h('span', { class: 'sorter-obs', 'aria-hidden': 'true' }, '!'), trin.nej || 'Tænk dig om');
   const valg = h('div', { class: 'sorter-valg' }, jaKnap, nejKnap);
-  const videre = h('button', { class: 'knap knap--ai', type: 'button', hidden: true, onclick: naeste }, 'Næste kort');
+  const videre = h('button', { class: 'knap knap--primaer', type: 'button', hidden: true, onclick: naeste }, 'Næste kort');
 
   function vis() {
     taeller.textContent = `Kort ${nu + 1} af ${kort.length}`;

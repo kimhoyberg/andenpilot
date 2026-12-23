@@ -56,7 +56,7 @@ export function plan({ titel, prompt, opgave }) {
   const egenTid = h('input', { type: 'time', class: 'plan-felt', 'aria-label': 'Klokkeslæt', value: '09:00' });
   const egen = h('div', { class: 'plan-egen', hidden: true }, egenDato, egenTid);
   const besked = h('p', { class: 'kopi-besked', 'aria-live': 'polite' });
-  const hent = h('button', { class: 'knap knap--stille-kant', type: 'button', hidden: true, onclick: gemKalender },
+  const hent = h('button', { class: 'knap knap--sekundaer', type: 'button', hidden: true, onclick: gemKalender },
     ikon('klokke'), 'Læg i min kalender');
 
   const chips = muligheder.map((m) => h('button', {

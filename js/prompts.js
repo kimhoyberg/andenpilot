@@ -54,8 +54,8 @@ export async function visPrompts(rod) {
         stjerne),
       tekst,
       h('div', { class: 'prompt-kort-bund' },
-        kopiKnap(() => p.tekst, { klasse: 'knap knap--lille', vis: tekst }),
-        p.forloeb ? h('a', { href: `#${p.forloeb}` }, 'Øv dig') : null));
+        kopiKnap(() => p.tekst, { vis: tekst }),
+        p.forloeb ? h('a', { class: 'knap knap--sekundaer', href: `#${p.forloeb}` }, 'Øv dig') : null));
   }
 
   function tegn() {
@@ -88,12 +88,12 @@ export async function visPrompts(rod) {
       const tekst = h('p', { class: 'prompt-kort-tekst' }, p.tekst);
       return h('li', { class: 'prompt-kort' }, tekst,
         h('div', { class: 'prompt-kort-bund' },
-          kopiKnap(() => p.tekst, { klasse: 'knap knap--lille', vis: tekst }),
-          h('button', { class: 'link-knap', type: 'button', onclick: () => { sletPrompt(p.id); tegnMine(); } }, 'Slet')));
+          kopiKnap(() => p.tekst, { vis: tekst }),
+          h('button', { class: 'knap knap--sekundaer', type: 'button', onclick: () => { sletPrompt(p.id); tegnMine(); } }, 'Slet')));
     }));
   }
   const ny = h('textarea', { class: 'skriv-felt', id: 'ny-prompt', rows: '2', maxlength: '600', placeholder: 'Skriv en prompt, du vil huske …', 'aria-label': 'Ny prompt' });
-  const gemKnap = h('button', { class: 'knap knap--stille-kant', type: 'button', onclick: () => {
+  const gemKnap = h('button', { class: 'knap knap--sekundaer', type: 'button', onclick: () => {
     if (!ny.value.trim()) return;
     tilfoejPrompt(ny.value.trim());
     ny.value = '';

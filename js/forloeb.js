@@ -91,17 +91,18 @@ export function visForloeb(rod, forloeb, { samletMinutter, naesteForloeb = () =>
   const fremskridtTekst = h('span', { class: 'sr' });
 
   const scene = h('section', { class: 'scene' });
-  const tilbage = h('button', { class: 'knap knap--stille', type: 'button', onclick: () => vis(nu - 1) },
+  const tilbage = h('button', { class: 'knap knap--sekundaer', type: 'button', onclick: () => vis(nu - 1) },
     ikon('tilbage'), 'Tilbage');
-  const naesteTip = h('span', { class: 'naeste-tip' });
-  const naeste = h('button', { class: 'knap knap--primaer', type: 'button', onclick: gaaVidere });
+  const naesteTekst = h('span');
+  const naeste = h('button', { class: 'knap knap--primaer', type: 'button', onclick: gaaVidere }, naesteTekst, ikon('pil'));
+  let naesteNavn = 'Næste';
 
   rod.replaceChildren(
     h('header', { class: 'forloeb-top' },
       h('a', { class: 'luk', href: '#' }, ikon('tilbage'), 'Alle forløb'),
       fremskridt, fremskridtTekst),
     scene,
-    h('nav', { class: 'forloeb-bund', 'aria-label': 'Trin' }, tilbage, naesteTip, naeste));
+    h('nav', { class: 'forloeb-bund', 'aria-label': 'Trin' }, tilbage, naeste));
 
   let naesteId = null; // sættes på sidste trin, hvis der er et forløb mere at tage
 
@@ -113,7 +114,7 @@ export function visForloeb(rod, forloeb, { samletMinutter, naesteForloeb = () =>
 
   function saetKlar(klar) {
     naeste.disabled = !klar;
-    naesteTip.textContent = klar ? '' : 'Lav øvelsen først';
+    naesteTekst.textContent = klar ? naesteNavn : 'Lav øvelsen først';
     if (klar && nu > 0) naeste.classList.add('vink');
   }
 
@@ -147,8 +148,7 @@ export function visForloeb(rod, forloeb, { samletMinutter, naesteForloeb = () =>
     naeste.classList.remove('vink');
     // Sidste trin: foreslå næste forløb (beregnes efter, at dette er markeret som klaret)
     naesteId = sidste ? (naesteForloeb()?.id || null) : null;
-    naeste.textContent = erIntro ? 'Kom i gang' : sidste ? (naesteId ? 'Næste forløb' : 'Til forsiden') : 'Næste';
-    naeste.append(ikon('pil'));
+    naesteNavn = erIntro ? 'Kom i gang' : sidste ? (naesteId ? 'Næste forløb' : 'Til forsiden') : 'Næste';
     saetKlar(Boolean(komp?.klarFraStart) || !komp);
 
     window.scrollTo({ top: 0 });
