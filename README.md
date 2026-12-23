@@ -83,8 +83,9 @@ derfor ikke Copilot inde i programmerne uden licens: forløb om mail, Word, Exce
 og PowerPoint har også en vej via Copilot Chat. Kun forløb om møder og egne filer
 er mærket `"kraever": "licens"`.
 
-Copilot i Teams-chats og -møder kræver licens. Outlook har ifølge Microsoft en
-begrænset Copilot uden licens, men IT kan slå den fra.
+Siden følger Microsofts officielle beskrivelse: Copilot i Outlook og Copilot
+Chat-appen er med uden licens, mens Copilot inde i Teams-chats og -møder kræver
+licens. IT kan slå funktioner fra hos jer.
 
 > Hvad der kræver licens, ændrer Microsoft jævnligt. Senest tjekket december 2026.
 > Ret `"kraever"` og `indhold/premium.json`, når det ændrer sig.

@@ -14,7 +14,7 @@
   "raekker": [
     {
       "titel": "Den kan bruge dit arbejde",
-      "uden": "Svarer ud fra internettet og det, du selv vedhæfter eller indsætter. Nogle har også en begrænset Copilot i Outlook, der kan bruge indbakke og kalender. Det afgør jeres IT.",
+      "uden": "Svarer ud fra internettet og det, du selv vedhæfter eller har åbent. I Outlook kan den også bruge din indbakke og kalender.",
       "udenMaerke": "Du viser den, hvad den skal bruge",
       "med": "Den kan finde og bruge oplysninger fra dine mails, møder, chats og filer, som du allerede har adgang til.",
       "eksempel": "Hvad står der i vores interne vejledning om aktindsigt?",
@@ -30,7 +30,7 @@
     },
     {
       "titel": "Den hjælper med møder og chats",
-      "uden": "Ingen Copilot i dine møder og chats i Teams. Har I Teams Premium, kan I dog få en automatisk opsummering af møder.",
+      "uden": "Copilot hjælper ikke inde i dine møder og chats. Har I Teams Premium, kan I dog få en automatisk opsummering af møder.",
       "udenMaerke": "Du tager noter",
       "med": "Den kan hjælpe i chats og under og efter møder med opsummering, beslutninger og opfølgning.",
       "eksempel": "Hvad blev besluttet, og hvad skal jeg gøre?",
@@ -49,9 +49,9 @@
   "gratis": {
     "titel": "Det får du også uden licens",
     "punkter": [
-      "Skrive, forklare og få idéer i **Copilot Chat**.",
+      "Skrive, forklare og få idéer i **Copilot Chat**, også i Teams.",
       "Vedhæfte en fil og stille spørgsmål til den.",
-      "Indsætte en mail og få hjælp til at forstå den eller svare."
+      "Få hjælp i **Outlook** til mails og kalender."
     ]
   },
   "tjekket": "Tjekket mod Microsofts supportsider i december 2026. Microsoft ændrer ofte på det, så spørg IT om, hvad der gælder hos jer.",

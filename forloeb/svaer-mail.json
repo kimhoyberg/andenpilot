@@ -82,10 +82,10 @@
       "opgave": "får jeg Copilot til at skrive et første udkast",
       "chat": {
         "trin": [
-          "Åbn **Copilot Chat** (på copilot.cloud.microsoft).",
-          "Kopiér mailen, du skal svare på, og sæt den ind. Følg jeres regler for følsomme oplysninger.",
+          "Åbn mailen i Outlook.",
+          "Klik på **Copilot** øverst i Outlook, så chatten åbner ved siden af.",
           "Sæt prompten ind, og ret teksten i [klammer].",
-          "Kopiér udkastet over i Outlook, og ret det til, så det lyder som dig."
+          "Kopiér udkastet ind i dit svar, og ret det til, så det lyder som dig."
         ],
         "prompt": "Skriv et svar, hvor jeg [beklager / siger nej / forklarer …]. Modtageren er [hvem, og hvordan har de det]. Brug en rolig og venlig tone. Hold svaret under seks linjer."
       }

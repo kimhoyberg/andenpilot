@@ -258,7 +258,7 @@ export function simulator(trin, ctx) {
       panel));
 
   // Har brugeren kun Copilot Chat, og har forløbet en anden vej for dem, så sig det
-  const andenVej = copilotValg() === 'chat' && (ctx.forloeb.trin || []).some((t) => t.type === 'goer-det' && t.chat);
+  const andenVej = appNavn !== 'outlook' && copilotValg() === 'chat' && (ctx.forloeb.trin || []).some((t) => t.type === 'goer-det' && t.chat);
   return h('div', { class: 'sim' },
     andenVej ? h('p', { class: 'sim-note' },
       'Øvelsen viser Copilot inde i programmet. Det har ikke alle uden licens. Så bruger du Copilot Chat og sætter teksten eller filen ind.') : null,

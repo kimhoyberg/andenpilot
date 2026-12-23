@@ -16,7 +16,7 @@ export function goerDet(trin, ctx) {
   const promptTekst = h('p', { class: 'prompt-tekst' }, prompt);
 
   return h('div', { class: 'goer-det' },
-    kunChat ? h('p', { class: 'sim-note' }, 'Ser du Copilot-knappen inde i programmet, kan du også bruge den.') : null,
+    kunChat && ctx.forloeb.program !== 'Outlook' ? h('p', { class: 'sim-note' }, 'Ser du Copilot-knappen inde i programmet, kan du også bruge den.') : null,
     skridt.length ? h('ol', { class: 'skridt' }, skridt.map((s) => h('li', {}, h('span', {}, formateret(s))))) : null,
     h('figure', { class: 'prompt-boks' },
       h('figcaption', {}, 'Din prompt'),
@@ -24,7 +24,7 @@ export function goerDet(trin, ctx) {
     h('div', { class: 'kopi-raekke' }, kopiKnap(() => prompt, { navn: 'Kopiér prompten', vis: promptTekst })),
     !kunChat && trin.chat && copilotValg() !== 'licens'
       ? h('details', { class: 'chat-vej' },
-        h('summary', {}, 'Ser du ikke Copilot-knappen?'),
+        h('summary', {}, 'En vej uden licens'),
         h('ol', { class: 'skridt' }, (trin.chat.trin || []).map((s) => h('li', {}, h('span', {}, formateret(s))))),
         trin.chat.prompt ? h('p', { class: 'chat-vej-prompt' }, `“${trin.chat.prompt}”`) : null)
       : null,

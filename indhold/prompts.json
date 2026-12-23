@@ -18,8 +18,7 @@
     {
       "program": "Outlook",
       "titel": "Hvad venter på mig?",
-      "tekst": "Hvilke mails fra den seneste uge venter på svar fra mig? Giv mig dem i en kort liste.",
-      "kraever": "licens"
+      "tekst": "Hvilke mails fra den seneste uge venter på svar fra mig? Giv mig dem i en kort liste."
     },
     {
       "program": "Teams",

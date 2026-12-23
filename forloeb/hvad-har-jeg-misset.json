@@ -104,14 +104,14 @@
     },
     {
       "type": "quiz",
-      "spoergsmaal": "Hvor kan du ellers bruge Copilot til at blive opdateret efter ferie?",
+      "spoergsmaal": "Opsummeringen nævner en frist. Hvad gør du, før du handler på den?",
       "svar": [
-        "Kun i Outlook",
-        "Også i lange chats i Teams",
-        "Kun i Word"
+        "Stoler på opsummeringen",
+        "Tjekker fristen i selve mailen",
+        "Sletter tråden"
       ],
       "rigtigt": 1,
-      "forklaring": "I en travl Teams-chat kan du klikke på **Copilot** og spørge: »Hvad har jeg misset?« Det virker ligesom i Outlook."
+      "forklaring": "Copilot kan blande datoer sammen. Selve mailen er facit."
     },
     {
       "type": "goer-det",
@@ -126,9 +126,9 @@
       "opgave": "opsummerer jeg den længste tråd i min indbakke",
       "chat": {
         "trin": [
-          "Åbn **Copilot Chat** (på copilot.cloud.microsoft).",
-          "Kopiér mailtråden fra Outlook, og sæt den ind. Følg jeres regler for følsomme oplysninger.",
-          "Sæt prompten ind efter teksten, og send."
+          "Åbn mailtråden i Outlook.",
+          "Klik på **Copilot** øverst i Outlook, så chatten åbner ved siden af.",
+          "Sæt prompten ind, og send."
         ],
         "prompt": "Opsummer tråden, og fortæl mig, hvad jeg selv skal gøre og hvornår."
       }
